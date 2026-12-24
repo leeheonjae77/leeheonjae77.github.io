@@ -497,7 +497,8 @@ const CATEGORIES = [
    2. 글과 새로 만든 방 : content.js 파일에 저장됩니다. 블로그의 '글쓰기' 화면에서 쓰고 고치세요.
       REPO 는 이 블로그가 올라가 있는 GitHub 저장소입니다.
    ===================================================================== */
-const REPO = { owner: "leeheunjae-afk", name: "leeheunjae-afk.github.io", branch: "main", url: "https://leeheunjae-afk.github.io/" };
+const HOST = location.hostname.endsWith(".github.io") ? location.hostname : "leeheunjae-afk.github.io";   // 아이디가 바뀌면 새 주소를 그대로 따릅니다.
+const REPO = { owner: HOST.split(".")[0], name: HOST, branch: "main" };
 
 /* =====================================================================
    3. 공부방 : cards 안의 한 줄이 카드 한 장입니다.
