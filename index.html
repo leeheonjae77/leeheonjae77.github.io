@@ -775,7 +775,7 @@ function setFilter(name) {
   const list = posts.filter(p => name === "전체" || !p.room && p.category === name);
   $$("[data-tab]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tab === name));
   $("#grid").innerHTML = list.length ? list.map((p, i) => card(p, i === 0)).join("")
-    : `<p class="py-10 text-sub sm:col-span-2 md:col-span-3">아직 이 카테고리에 글이 없습니다. 다른 카테고리를 골라 보세요.</p>`;
+    : `<p class="py-10 text-sub sm:col-span-2 md:col-span-3">${posts.length ? "아직 이 카테고리에 글이 없습니다. 다른 카테고리를 골라 보세요." : "첫 글을 준비하고 있습니다."}</p>`;
   $("#count").textContent = `${name} 글 ${list.length}개`;
 }
 $("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) setFilter(b.dataset.tab); });
