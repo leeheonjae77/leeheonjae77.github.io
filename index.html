@@ -518,9 +518,6 @@
 
 <!-- ===== 배경 음악 ===== -->
 <div id="music" class="fixed bottom-4 left-4 z-30">
-  <div id="mBox" hidden class="mb-2 w-[240px] overflow-hidden rounded-lg bg-ink text-white shadow-[0_12px_36px_rgba(12,24,19,0.45)] sm:w-[320px]">
-    <div id="mFrame" class="h-[200px] w-full"></div>
-  </div>
   <button type="button" id="mBtn" aria-pressed="false" class="flex min-h-12 items-center gap-2.5 rounded-full border border-white/40 bg-blue px-5 font-bold text-white shadow-[0_8px_24px_rgba(12,24,19,0.35)] hover:bg-ink"></button>
 </div>
 
@@ -535,7 +532,7 @@
     <ul data-social class="flex flex-wrap gap-2.5"></ul></div>
   </div>
   <details class="mx-auto max-w-[1180px] px-5 pb-10 text-base sm:px-8">
-    <summary class="cursor-pointer py-2 font-semibold">사진 출처</summary>
+    <summary class="cursor-pointer py-2 font-semibold">사진과 음악 출처</summary>
     <p class="mt-2 leading-relaxed text-white/80">위키미디어 공용에 공개된 사진이며, 화면에 맞게 잘라서 보여 드립니다.</p>
     <ul id="credits" class="mt-3 grid gap-x-8 gap-y-2 leading-relaxed sm:grid-cols-2"></ul>
   </details>
@@ -754,8 +751,12 @@ const HERO = [
   ["meili",       "메이리설산", "梅里雪山", "윈난성",           "50% 45%"]
 ];
 
-/* 배경 음악 : 유튜브 영상 주소의 v= 뒤 글자입니다. 첫 곡부터 차례로 되풀이합니다. 비우면 음악 단추가 사라집니다. */
-const MUSIC = { title: "人生一场渡", ids: ["2tCE9btDYlM", "meke9XJxxhw", "wdDPTBUyJeY", "zXDfyGadQEM"] };
+/* 배경 음악 : file 은 위키미디어 공용의 소리 파일 주소, end 는 다음 곡으로 넘어갈 시각(초)입니다. 차례로 되풀이합니다.
+   내 음악을 쓰려면 file 에 "music/노래.mp3" 처럼 적으면 됩니다. (사용 허락을 받은 음악만 올리세요.) */
+const MUSIC = [
+  { name: "桃花 Taohua", by: "PeriTune", license: "CC BY 3.0", end: 337, wiki: "c/c3/【無料フリーBGM】中華風の穏やかなBGM「Taohua」.opus" },
+  { name: "神仙 Shenxian", by: "PeriTune", license: "CC BY 3.0", end: 288, wiki: "c/c2/【無料フリーBGM】中華風の優雅なBGM「Shenxian」.opus" }
+];
 
 /* 명산과 바다의 대표 사진 : 사진 이름, 이름, 한자, 지역, 설명. 계절별 사진은 gallery.js 에 있습니다. */
 const MOUNTAINS = [
@@ -912,20 +913,26 @@ $("#vClose").addEventListener("click", () => $("#viewer").close());
 $("#viewer").addEventListener("click", e => { if (e.target === $("#viewer")) $("#viewer").close(); });
 
 /* 배경 음악 : 브라우저가 소리 자동 재생을 막으므로, 들어온 뒤 화면을 처음 누를 때 시작합니다. 끄면 다음에도 꺼진 채로 둡니다. */
-let musicOn = false;
+let musicOn = false, song = 0;
+const player = new Audio(); player.preload = "none"; player.volume = .5;
 const musicPref = v => { try { return v === undefined ? localStorage.getItem("blog.music") : localStorage.setItem("blog.music", v); } catch (e) { return null; } };
-function music(on) {
-  musicOn = on; $("#mBox").hidden = !on; $("#mBtn").setAttribute("aria-pressed", on);
-  $("#mBtn").innerHTML = on ? '<i class="fa-solid fa-stop" aria-hidden="true"></i>노래 끄기' : `<i class="fa-solid fa-music" aria-hidden="true"></i>노래 듣기<span class="hidden font-medium text-white/85 sm:inline" lang="zh">${esc(MUSIC.title)}</span>`;
-  $("#mFrame").replaceChildren(); if (!on) return;
-  const f = document.createElement("iframe"), ids = MUSIC.ids;
-  f.title = "배경 음악 " + MUSIC.title; f.allow = "autoplay; encrypted-media; picture-in-picture"; f.referrerPolicy = "strict-origin-when-cross-origin"; f.className = "block h-full w-full border-0";
-  f.src = `https://www.youtube-nocookie.com/embed/${ids[0]}?autoplay=1&playsinline=1&loop=1&playlist=${ids.slice(1).join(",")}`;
-  $("#mFrame").append(f);
+const songUrl = m => { if (m.file) return m.file; const f = encodeURIComponent(m.wiki.split("/").pop()); return `https://upload.wikimedia.org/wikipedia/commons/transcoded/${m.wiki.slice(0, 5)}${f}/${f}.mp3`; };
+function musicBtn() {
+  $("#mBtn").setAttribute("aria-pressed", musicOn);
+  $("#mBtn").innerHTML = `<i class="fa-solid ${musicOn ? "fa-stop" : "fa-music"}" aria-hidden="true"></i>${musicOn ? "음악 끄기" : "음악 듣기"}`;
 }
-if (!MUSIC.ids.length) $("#music").hidden = true;
+function playSong(i) { song = i % MUSIC.length; player.src = songUrl(MUSIC[song]); return player.play(); }
+function music(on) {
+  musicOn = on; musicBtn(); if (!on) { player.pause(); return; }
+  (player.src ? player.play() : playSong(0)).catch(() => { musicOn = false; musicBtn(); });
+}
+const nextSong = () => { if (musicOn) playSong(song + 1).catch(() => { musicOn = false; musicBtn(); }); };
+player.addEventListener("ended", nextSong);
+player.addEventListener("timeupdate", () => { const e = MUSIC[song].end; if (!e || player.paused) return; player.volume = .5 * Math.max(0, Math.min(1, (e - player.currentTime) / 3)); if (player.currentTime >= e) { player.volume = .5; nextSong(); } });
+if (!MUSIC.length) $("#music").hidden = true;
 else {
-  music(false);
+  musicBtn();
+  $("#credits").insertAdjacentHTML("beforeend", MUSIC.filter(m => m.by).map(m => `<li>배경 음악 ${esc(m.name)} : ${credit({ ...m, page: "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(m.wiki.split("/").pop()) })}</li>`).join(""));
   $("#mBtn").addEventListener("click", () => { music(!musicOn); musicPref(musicOn ? "on" : "off"); });
   if (musicPref() !== "off") document.addEventListener("click", function first(e) { document.removeEventListener("click", first, true); if (!e.target.closest?.("#music") && !musicOn) music(true); }, true);
 }
