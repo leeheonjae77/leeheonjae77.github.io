@@ -122,7 +122,7 @@
         <button type="button" aria-expanded="false" aria-controls="catList" class="flex items-center gap-2 py-2 hover:text-sun">카테고리 <i class="fa-solid fa-chevron-down text-[11px]" aria-hidden="true"></i></button>
         <div id="catList" hidden data-cat-links class="absolute left-1/2 top-full w-40 -translate-x-1/2 rounded-lg bg-white p-2 text-ink shadow-[0_18px_40px_rgba(12,24,19,0.3)]"></div>
       </div>
-      <a href="#mountains" class="py-2 hover:text-sun">명산 기행</a>
+      <a href="#mountains" class="py-2 hover:text-sun">명산과 바다</a>
       <a href="#projects" class="py-2 hover:text-sun">프로젝트</a>
       <div class="relative" data-menu>
         <button type="button" aria-expanded="false" aria-controls="roomList" class="flex items-center gap-2 py-2 hover:text-sun">공부방 <i class="fa-solid fa-chevron-down text-[11px]" aria-hidden="true"></i></button>
@@ -139,7 +139,7 @@
     <a href="#top" class="block py-2.5">홈</a>
     <p class="py-2.5">카테고리</p>
     <div data-cat-links class="grid grid-cols-2 gap-x-2 rounded-lg bg-white p-2 text-base font-semibold text-ink"></div>
-    <a href="#mountains" class="mt-1 block py-2.5">명산 기행</a>
+    <a href="#mountains" class="mt-1 block py-2.5">명산과 바다</a>
     <a href="#projects" class="block py-2.5">프로젝트</a>
     <p class="py-2.5">공부방</p>
     <div data-room-links class="grid grid-cols-2 gap-x-2 rounded-lg bg-white p-2 text-base font-semibold text-ink"></div>
@@ -158,13 +158,14 @@
     <section id="top" class="on-blue relative isolate flex min-h-[max(640px,min(calc(100svh-4rem),900px))] flex-col overflow-hidden bg-blue text-white">
       <div id="slides" aria-hidden="true" class="absolute inset-0 -z-10"></div>
       <div class="scrim -z-10" aria-hidden="true"></div>
+      <canvas id="leaves" aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 h-full w-full"></canvas>
       <div class="mx-auto flex w-full max-w-[1180px] flex-1 items-end justify-between gap-6 px-5 pt-36 sm:px-8 sm:pt-10">
         <div class="pb-8 md:pb-14">
           <h1 data-site="tagline" class="whitespace-pre-line text-[1.85rem] leading-[1.45] sm:text-5xl sm:leading-[1.4] lg:text-[3.7rem] lg:leading-[1.38]"></h1>
           <p data-site="intro" class="mt-5 max-w-[27em] text-[17px] leading-[1.85] sm:text-lg sm:leading-[1.85]"></p>
           <div class="mt-8 flex flex-wrap gap-3">
             <a href="#posts" class="rounded-md bg-sun px-7 py-3.5 font-bold text-ink hover:bg-white">글 읽으러 가기</a>
-            <a href="#mountains" class="rounded-md border border-white/80 px-7 py-3.5 font-bold hover:bg-white hover:text-ink">명산 둘러보기</a>
+            <a href="#mountains" class="rounded-md border border-white/80 px-7 py-3.5 font-bold hover:bg-white hover:text-ink">명산과 바다 보기</a>
           </div>
         </div>
         <div class="absolute right-5 top-7 flex shrink-0 gap-3 sm:static sm:self-center" aria-hidden="true">
@@ -204,9 +205,12 @@
     <!-- 명산 기행 -->
     <section id="mountains" aria-labelledby="mtTitle" class="bg-mist">
       <div class="mx-auto max-w-[1180px] px-5 py-20 sm:px-8 md:py-28">
-        <h2 id="mtTitle" class="text-3xl sm:text-[2.6rem]">명산 기행</h2>
-        <p class="mt-4 max-w-[46em] text-[17px] leading-[1.85] text-sub">중국의 이름난 산과 물을 모았습니다. 사진을 누르면 크게 볼 수 있습니다.</p>
-        <div id="mtGrid" class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-12"></div>
+        <h2 id="mtTitle" class="text-3xl sm:text-[2.6rem]">명산과 바다</h2>
+        <p class="mt-4 max-w-[46em] text-[17px] leading-[1.85] text-sub">우리나라와 중국의 이름난 산, 그리고 가 보고 싶은 바다를 계절별로 모았습니다. 사진을 누르면 크게 볼 수 있습니다.</p>
+        <div id="mtTabs" role="group" aria-label="계절 고르기" class="mt-7 flex flex-wrap gap-2"></div>
+        <p id="mtCount" role="status" class="sr-only"></p>
+        <div id="mtGrid" class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-12"></div>
+        <button type="button" id="mtMore" class="mx-auto mt-8 block rounded-md bg-blue px-8 py-3.5 font-bold text-white hover:bg-ink"></button>
       </div>
     </section>
 
@@ -505,10 +509,20 @@
 </main>
 
 <dialog id="viewer" aria-labelledby="vName" class="m-auto w-[min(1100px,94vw)] max-w-none overflow-hidden rounded-lg bg-white p-0 text-ink backdrop:bg-black/80">
-  <div class="relative"><img id="vImg" alt="" class="block max-h-[62vh] w-full bg-ink object-cover">
+  <div class="relative"><img id="vImg" alt="" class="block h-[62vh] w-full bg-ink object-contain">
+    <button type="button" id="vPrev" aria-label="이전 사진" class="absolute left-3 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-lg text-ink hover:bg-sun"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+    <button type="button" id="vNext" aria-label="다음 사진" class="absolute right-3 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-lg text-ink hover:bg-sun"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
     <button type="button" id="vClose" aria-label="닫기" class="absolute right-3 top-3 grid size-11 place-items-center rounded-full bg-white text-lg text-ink hover:bg-sun"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
   <div class="p-6 sm:p-8"><h2 id="vName" class="text-2xl sm:text-3xl"></h2><p id="vPlace" class="mt-1.5 font-semibold text-sub"></p><p id="vDesc" class="mt-4 text-[17px] leading-[1.85]"></p><p id="vCredit" class="mt-4 text-base text-sub"></p></div>
 </dialog>
+
+<!-- ===== 배경 음악 ===== -->
+<div id="music" class="fixed bottom-4 left-4 z-30">
+  <div id="mBox" hidden class="mb-2 w-[240px] overflow-hidden rounded-lg bg-ink text-white shadow-[0_12px_36px_rgba(12,24,19,0.45)] sm:w-[320px]">
+    <div id="mFrame" class="h-[200px] w-full"></div>
+  </div>
+  <button type="button" id="mBtn" aria-pressed="false" class="flex min-h-12 items-center gap-2.5 rounded-full border border-white/40 bg-blue px-5 font-bold text-white shadow-[0_8px_24px_rgba(12,24,19,0.35)] hover:bg-ink"></button>
+</div>
 
 <!-- ===== 하단 푸터 ===== -->
 <footer class="on-blue bg-ink text-white">
@@ -529,6 +543,7 @@
 
 <noscript><p style="padding:24px">이 블로그를 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
 
+<script src="gallery.js?v=1"></script>
 <script>
 /* =====================================================================
    1. 내 정보 : 아래 따옴표 안의 예시 값을 내 정보로 바꾸세요.
@@ -690,6 +705,8 @@ const ROOMS = [
 const PHOTOS = {
   hwangsan: { place: "황산", src: "images/hwangsan-s.jpg", big: "images/hwangsan.jpg",
     by: "Carlos Adampol Galindo", license: "CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:El_parque_nacional_de_HuangShan._Un_espectacular_paisaje_de_monta%C3%B1as_rocosas_por_encima_de_las_nubes._(15732624395).jpg" },
+  hwangsanfall: { place: "황산 (나무를 가을빛으로 바꾼 사진)", src: "images/hwangsan-fall-s.jpg", big: "images/hwangsan-fall.jpg",
+    by: "Carlos Adampol Galindo", license: "CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:El_parque_nacional_de_HuangShan._Un_espectacular_paisaje_de_monta%C3%B1as_rocosas_por_encima_de_las_nubes._(15732624395).jpg" },
   clouds: { place: "황산의 구름", src: "images/hwangsan-clouds-s.jpg", big: "images/hwangsan-clouds.jpg",
     by: "颐园新居", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Huangshan-%E7%80%91%E5%B8%83%E4%BA%91_20141109.JPG" },
   mist: { place: "황산의 안개", src: "images/hwangsan-mist-s.jpg", big: "images/hwangsan-mist.jpg",
@@ -714,13 +731,22 @@ const PHOTOS = {
     by: "Suicasmo", license: "CC0", page: "https://commons.wikimedia.org/wiki/File:Panda_Lake_%28Jiuzhaigou%29.jpg" },
   terraces: { place: "용척 계단식 논", src: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Longji_rice_terraces_-_2023_10_11_Kaur_Virunurm.jpg/960px-Longji_rice_terraces_-_2023_10_11_Kaur_Virunurm.jpg", big: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Longji_rice_terraces_-_2023_10_11_Kaur_Virunurm.jpg/1920px-Longji_rice_terraces_-_2023_10_11_Kaur_Virunurm.jpg",
     by: "Kurinurm", license: "CC0", page: "https://commons.wikimedia.org/wiki/File:Longji_rice_terraces_-_2023_10_11_Kaur_Virunurm.jpg" },
+  naejang: { place: "내장산 단풍", src: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Naejangsan_Pavilion_2.jpg/960px-Naejangsan_Pavilion_2.jpg", big: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Naejangsan_Pavilion_2.jpg/1920px-Naejangsan_Pavilion_2.jpg",
+    by: "Tung Thanh Dang", license: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:Naejangsan_Pavilion_2.jpg" },
+  seorak: { place: "설악산 단풍", src: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Seoraksan_in_the_Fall_3-_%EC%84%A4%EC%95%85%EC%82%B0_%EB%8B%A8%ED%92%8D.jpg/960px-Seoraksan_in_the_Fall_3-_%EC%84%A4%EC%95%85%EC%82%B0_%EB%8B%A8%ED%92%8D.jpg", big: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Seoraksan_in_the_Fall_3-_%EC%84%A4%EC%95%85%EC%82%B0_%EB%8B%A8%ED%92%8D.jpg/1920px-Seoraksan_in_the_Fall_3-_%EC%84%A4%EC%95%85%EC%82%B0_%EB%8B%A8%ED%92%8D.jpg",
+    by: "Joycekim77", license: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:Seoraksan_in_the_Fall_3-_%EC%84%A4%EC%95%85%EC%82%B0_%EB%8B%A8%ED%92%8D.jpg" },
+  wuhua: { place: "구채구 오화해", src: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/1_jiuzhaigou_valley_wu_hua_hai_2011b.jpg/960px-1_jiuzhaigou_valley_wu_hua_hai_2011b.jpg", big: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/1_jiuzhaigou_valley_wu_hua_hai_2011b.jpg/1920px-1_jiuzhaigou_valley_wu_hua_hai_2011b.jpg",
+    by: "Chensiyuan", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:1_jiuzhaigou_valley_wu_hua_hai_2011b.jpg" },
   halong: { place: "베트남 하롱베이", src: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Vietnam%2C_Ha_Long_Bay%2C_Kissing_Rocks.jpg/960px-Vietnam%2C_Ha_Long_Bay%2C_Kissing_Rocks.jpg", big: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Vietnam%2C_Ha_Long_Bay%2C_Kissing_Rocks.jpg/1920px-Vietnam%2C_Ha_Long_Bay%2C_Kissing_Rocks.jpg",
     by: "Vyacheslav Argenberg", license: "CC BY 4.0", page: "https://commons.wikimedia.org/wiki/File:Vietnam%2C_Ha_Long_Bay%2C_Kissing_Rocks.jpg" }
 };
 
 /* 첫 화면에서 차례로 바뀌는 산 : 사진 이름, 산 이름, 한자, 지역, 사진에서 보여 줄 위치 */
 const HERO = [
-  ["hwangsan",    "황산",       "黃山",     "안후이성",         "35% 40%"],
+  ["hwangsanfall", "황산",       "黃山",     "안후이성",         "35% 40%"],
+  ["naejang",     "내장산",     "內藏山",   "전북 정읍",        "50% 45%"],
+  ["seorak",      "설악산",     "雪嶽山",   "강원도",           "50% 50%"],
+  ["wuhua",       "구채구",     "九寨溝",   "중국 쓰촨성",      "50% 45%"],
   ["guilin",      "계림",       "桂林",     "광시좡족자치구",   "50% 45%"],
   ["zhangjiajie", "장가계",     "張家界",   "후난성",           "40% 50%"],
   ["hwasan",      "화산",       "華山",     "산시성 陝西省",    "50% 40%"],
@@ -728,7 +754,10 @@ const HERO = [
   ["meili",       "메이리설산", "梅里雪山", "윈난성",           "50% 45%"]
 ];
 
-/* 명산 기행 : 사진 이름, 이름, 한자, 지역, 설명 */
+/* 배경 음악 : 유튜브 영상 주소의 v= 뒤 글자입니다. 첫 곡부터 차례로 되풀이합니다. 비우면 음악 단추가 사라집니다. */
+const MUSIC = { title: "人生一场渡", ids: ["2tCE9btDYlM", "meke9XJxxhw", "wdDPTBUyJeY", "zXDfyGadQEM"] };
+
+/* 명산과 바다의 대표 사진 : 사진 이름, 이름, 한자, 지역, 설명. 계절별 사진은 gallery.js 에 있습니다. */
 const MOUNTAINS = [
   ["clouds",      "황산",   "黃山",   "안후이성",       "기이한 바위와 소나무, 발아래 깔리는 구름바다로 이름난 산입니다. 최고봉인 연화봉의 높이는 1,864m이며, 1990년 유네스코 세계유산에 올랐습니다."],
   ["zhangjiajie", "장가계", "張家界", "후난성",         "사암 봉우리 3천여 개가 숲처럼 솟아 있습니다. 이 일대인 무릉원은 1992년 유네스코 세계유산에 올랐습니다."],
@@ -795,27 +824,109 @@ function play(on) {
   $("#hPause").setAttribute("aria-label", on ? "사진 자동 넘김 멈추기" : "사진 자동 넘김 시작");
 }
 $("#hBtns").addEventListener("click", e => { const b = e.target.closest("[data-slide]"); if (b) { showSlide(+b.dataset.slide); play(false); } });
-$("#hPause").addEventListener("click", () => play(!timer));
+$("#hPause").addEventListener("click", () => { play(!timer); fall(!!timer); });
 
-/* 명산 기행, 사진 출처 */
+/* 첫 화면에 흩날리는 단풍잎 */
+const LEAF = (() => { // 다섯 갈래 단풍잎 모양
+  const p = new Path2D(), tips = [[0, -1], [.62, -.72], [.98, -.12], [.58, .42]], dips = [[.2, -.42], [.42, -.26], [.38, .12], [.08, .42]];
+  p.moveTo(0, -1);
+  for (let i = 0; i < 4; i++) { p.quadraticCurveTo(dips[i][0] * 1.05, dips[i][1] * 1.25, ...dips[i]); if (tips[i + 1]) p.quadraticCurveTo(dips[i][0] * 1.5, dips[i][1] * 1.1, ...tips[i + 1]); }
+  for (let i = 3; i >= 0; i--) { if (tips[i + 1]) { p.lineTo(-tips[i + 1][0], tips[i + 1][1]); p.quadraticCurveTo(-dips[i][0] * 1.5, dips[i][1] * 1.1, -dips[i][0], dips[i][1]); } else p.lineTo(-dips[i][0], dips[i][1]); p.quadraticCurveTo(-dips[i][0] * 1.05, dips[i][1] * 1.25, -tips[i][0], tips[i][1]); }
+  p.closePath(); return p;
+})();
+const HUES = ["#c8321e", "#d9481c", "#e2701f", "#e8952a", "#edb43a", "#a92a1c"];
+let leaves = [], leafRun = 0, leafSeen = true, leafLast = 0;
+const lc = $("#leaves"), lx = lc.getContext("2d");
+function newLeaf(top) {
+  const w = lc.clientWidth, h = lc.clientHeight, z = Math.random(); // z 가 클수록 가까운 잎
+  return { x: Math.random() * (w + 200) - 60, y: top ? -40 - Math.random() * h * .3 : Math.random() * h, s: 8 + z * z * 18, v: 24 + z * 46, d: -10 - Math.random() * 26, a: Math.random() * 6.3, r: (Math.random() - .5) * 1.3, t: Math.random() * 6.3, f: .7 + Math.random(), c: HUES[Math.random() * HUES.length | 0], o: .62 + z * .36 };
+}
+function sizeLeaves() {
+  const w = lc.clientWidth, h = lc.clientHeight, k = Math.min(devicePixelRatio || 1, 2); if (!w) return;
+  if (lc.width === Math.round(w * k) && lc.height === Math.round(h * k)) return;
+  lc.width = Math.round(w * k); lc.height = Math.round(h * k); lx.scale(k, k);
+  const n = w < 640 ? 16 : 38; leaves = Array.from({ length: n }, () => newLeaf(false)); drawLeaves(0);
+}
+function drawLeaves(dt) {
+  const w = lc.clientWidth, h = lc.clientHeight; lx.clearRect(0, 0, w, h);
+  leaves.forEach((l, i) => {
+    l.t += dt * l.f; l.y += l.v * dt; l.x += (l.d + Math.sin(l.t * 1.6) * 34) * dt; l.a += l.r * dt;
+    if (l.y > h + 30 || l.x < -80) leaves[i] = l = newLeaf(true);
+    lx.save(); lx.translate(l.x, l.y); lx.rotate(l.a + Math.sin(l.t) * .5); lx.scale(l.s * (.35 + .65 * Math.abs(Math.cos(l.t * 1.1))), l.s);
+    lx.globalAlpha = l.o; lx.fillStyle = l.c; lx.fill(LEAF);
+    lx.strokeStyle = "rgba(70,15,5,.45)"; lx.lineWidth = .07; lx.beginPath(); lx.moveTo(0, -.75); lx.lineTo(0, .95); lx.moveTo(0, .3); lx.lineTo(.42, -.42); lx.moveTo(0, .3); lx.lineTo(-.42, -.42); lx.stroke(); lx.restore();
+  });
+}
+function fallStep(now) {
+  if (!leafRun) return;
+  const dt = Math.min(.05, (now - leafLast) / 1000); leafLast = now;
+  if (leafSeen && view === "homeView") drawLeaves(dt);
+  leafRun = leafSeen && view === "homeView" ? requestAnimationFrame(fallStep) : setTimeout(() => fallStep(performance.now()), 500);
+}
+function fall(on) { if (on && !leafRun) { leafLast = performance.now(); leafRun = 1; fallStep(leafLast); } else if (!on) { cancelAnimationFrame(leafRun); clearTimeout(leafRun); leafRun = 0; } }
+new ResizeObserver(sizeLeaves).observe(lc);
+new IntersectionObserver(e => { leafSeen = e[0].isIntersecting; }).observe(lc);
+
+/* 명산과 바다, 사진 출처 */
+const WIKI = "https://upload.wikimedia.org/wikipedia/commons/thumb/", MT_TAGS = ["전체", "봄", "여름", "가을", "겨울", "바다"], MT_STEP = 12;
+const SHOTS = MOUNTAINS.map(m => ({ name: m[1], hanja: m[2], place: "중국 " + m[3], desc: m[4], ...PHOTOS[m[0]], where: m[1] })).concat((window.GALLERY || []).map(g => {
+  const f = g.path.split("/").pop(); return { ...g, where: g.name, src: `${WIKI}${g.path}/960px-${f}`, big: `${WIKI}${g.path}/1920px-${f}`, page: "https://commons.wikimedia.org/wiki/File:" + f };
+}));
+/* 전체에서는 계절이 골고루 섞이게 놓습니다. */
+const MIXED = SHOTS.slice(0, MOUNTAINS.length), byTag = MT_TAGS.slice(1).map(t => SHOTS.filter(x => x.tag === t));
+for (let i = 0; byTag.some(l => l[i]); i++) for (const l of byTag) if (l[i]) MIXED.push(l[i]);
 const SPAN = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7", "lg:col-span-6", "lg:col-span-6"];
-$("#mtGrid").innerHTML = MOUNTAINS.map((m, i) => `<button type="button" data-mt="${i}" class="group relative h-72 overflow-hidden rounded-lg text-left text-white sm:h-80 lg:h-[380px] ${SPAN[i % 6]}">
-  <img src="${esc(PHOTOS[m[0]].src)}" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
+let mtTag = "전체", mtShow = MT_STEP, mtList = [], mtAt = 0;
+function renderShots() {
+  const all = mtTag === "전체" ? MIXED : SHOTS.filter(x => x.tag === mtTag); mtList = all;
+  const n = Math.min(mtShow, all.length);
+  $("#mtTabs").innerHTML = MT_TAGS.map(t => `<button type="button" data-season="${t}" aria-pressed="${t === mtTag}" class="min-h-11 rounded-md bg-white px-5 font-bold text-sub hover:bg-line aria-pressed:bg-ink aria-pressed:text-white">${t}</button>`).join("");
+  $("#mtGrid").innerHTML = all.slice(0, n).map((m, i) => `<button type="button" data-mt="${i}" class="group relative h-72 overflow-hidden rounded-lg bg-blue text-left text-white sm:h-80 lg:h-[380px] ${n % 2 && i === n - 1 ? "sm:col-span-2 lg:col-span-12" : SPAN[i % 6]}">
+  <img src="${esc(m.src)}" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
   <span class="veil absolute inset-0"></span>
-  <span class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6"><span><span class="serif block text-2xl sm:text-3xl">${esc(m[1])}</span><span class="mt-1.5 block text-base">${esc(m[3])}</span></span>
-  <span class="serif text-2xl" aria-hidden="true">${esc(m[2])}</span></span></button>`).join("");
-const LICENSE = { "CC0": "publicdomain/zero/1.0", "CC BY 2.0": "licenses/by/2.0", "CC BY 4.0": "licenses/by/4.0", "CC BY-SA 2.0": "licenses/by-sa/2.0", "CC BY-SA 4.0": "licenses/by-sa/4.0" };
+  ${m.tag ? `<span class="absolute left-4 top-4 rounded bg-ink/70 px-2.5 py-1 text-sm font-bold">${esc(m.tag)}</span>` : ""}
+  <span class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6"><span><span class="serif block text-2xl sm:text-3xl">${esc(m.name)}</span><span class="mt-1.5 block text-base">${esc(m.place)}</span></span>
+  <span class="serif text-right text-xl sm:text-2xl" aria-hidden="true">${esc(m.hanja)}</span></span></button>`).join("");
+  $("#mtMore").hidden = n >= all.length; $("#mtMore").textContent = `사진 더 보기 (${all.length - n}장 남음)`;
+  $("#mtCount").textContent = `${mtTag} 사진 ${all.length}장 가운데 ${n}장`;
+}
+renderShots();
+$("#mtTabs").addEventListener("click", e => { const b = e.target.closest("[data-season]"); if (!b) return; mtTag = b.dataset.season; mtShow = MT_STEP; renderShots(); $(`[data-season="${mtTag}"]`).focus(); });
+$("#mtMore").addEventListener("click", () => { const from = mtShow; mtShow += MT_STEP; renderShots(); $(`[data-mt="${from}"]`)?.focus({ preventScroll: true }); });
+const LICENSE = { "CC0": "publicdomain/zero/1.0", "CC BY 2.0": "licenses/by/2.0", "CC BY 3.0": "licenses/by/3.0", "CC BY 4.0": "licenses/by/4.0", "CC BY-SA 2.0": "licenses/by-sa/2.0", "CC BY-SA 3.0": "licenses/by-sa/3.0", "CC BY-SA 4.0": "licenses/by-sa/4.0" };
 const credit = p => p.by ? `<a class="underline underline-offset-4" href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.by)}</a>, <a class="underline underline-offset-4" href="https://creativecommons.org/${LICENSE[p.license]}/" target="_blank" rel="noopener">${esc(p.license)}</a>` : "";
-$("#credits").innerHTML = Object.values(PHOTOS).filter(p => p.by).map(p => `<li>${esc(p.place)} : ${credit(p)}</li>`).join("");
-$("#mtGrid").addEventListener("click", e => {
-  const b = e.target.closest("[data-mt]"); if (!b) return;
-  const m = MOUNTAINS[+b.dataset.mt], p = PHOTOS[m[0]];
-  $("#vImg").src = p.big; $("#vImg").alt = p.place; $("#vName").textContent = `${m[1]} ${m[2]}`; $("#vPlace").textContent = m[3]; $("#vDesc").textContent = m[4];
-  $("#vCredit").innerHTML = p.by ? "사진 : " + credit(p) : "";
-  $("#viewer").showModal();
-});
+const credited = new Map(); for (const p of [...Object.values(PHOTOS), ...SHOTS]) { const k = p.page + (p === PHOTOS.hwangsanfall ? "#fall" : ""); if (p.by && !credited.has(k)) credited.set(k, p); }
+$("#credits").innerHTML = [...credited.values()].map(p => `<li>${esc(p.where || p.place)} : ${credit(p)}</li>`).join("");
+function showShot(i) {
+  mtAt = (i + mtList.length) % mtList.length; const m = mtList[mtAt];
+  $("#vImg").src = m.big; $("#vImg").alt = m.name; $("#vName").textContent = `${m.name} ${m.hanja}`.trim(); $("#vPlace").textContent = m.place + (m.tag ? ` · ${m.tag}` : ""); $("#vDesc").textContent = m.desc;
+  $("#vCredit").innerHTML = m.by ? "사진 : " + credit(m) : "";
+}
+$("#mtGrid").addEventListener("click", e => { const b = e.target.closest("[data-mt]"); if (b) { showShot(+b.dataset.mt); $("#viewer").showModal(); } });
+$("#vPrev").addEventListener("click", () => showShot(mtAt - 1));
+$("#vNext").addEventListener("click", () => showShot(mtAt + 1));
+$("#viewer").addEventListener("keydown", e => { if (e.key === "ArrowLeft") showShot(mtAt - 1); else if (e.key === "ArrowRight") showShot(mtAt + 1); });
 $("#vClose").addEventListener("click", () => $("#viewer").close());
 $("#viewer").addEventListener("click", e => { if (e.target === $("#viewer")) $("#viewer").close(); });
+
+/* 배경 음악 : 브라우저가 소리 자동 재생을 막으므로, 들어온 뒤 화면을 처음 누를 때 시작합니다. 끄면 다음에도 꺼진 채로 둡니다. */
+let musicOn = false;
+const musicPref = v => { try { return v === undefined ? localStorage.getItem("blog.music") : localStorage.setItem("blog.music", v); } catch (e) { return null; } };
+function music(on) {
+  musicOn = on; $("#mBox").hidden = !on; $("#mBtn").setAttribute("aria-pressed", on);
+  $("#mBtn").innerHTML = on ? '<i class="fa-solid fa-stop" aria-hidden="true"></i>노래 끄기' : `<i class="fa-solid fa-music" aria-hidden="true"></i>노래 듣기<span class="hidden font-medium text-white/85 sm:inline" lang="zh">${esc(MUSIC.title)}</span>`;
+  $("#mFrame").replaceChildren(); if (!on) return;
+  const f = document.createElement("iframe"), ids = MUSIC.ids;
+  f.title = "배경 음악 " + MUSIC.title; f.allow = "autoplay; encrypted-media; picture-in-picture"; f.referrerPolicy = "strict-origin-when-cross-origin"; f.className = "block h-full w-full border-0";
+  f.src = `https://www.youtube-nocookie.com/embed/${ids[0]}?autoplay=1&playsinline=1&loop=1&playlist=${ids.slice(1).join(",")}`;
+  $("#mFrame").append(f);
+}
+if (!MUSIC.ids.length) $("#music").hidden = true;
+else {
+  music(false);
+  $("#mBtn").addEventListener("click", () => { music(!musicOn); musicPref(musicOn ? "on" : "off"); });
+  if (musicPref() !== "off") document.addEventListener("click", function first(e) { document.removeEventListener("click", first, true); if (!e.target.closest?.("#music") && !musicOn) music(true); }, true);
+}
 
 /* 메뉴, 탭, 소개 목록 */
 const names = ["전체", ...CATEGORIES.map(c => c.name)];
@@ -1578,7 +1689,7 @@ $("#mForm").addEventListener("submit", async e => {
   busy = false; $("#mSubmit").disabled = false;
 });
 
-setSize(1); showSlide(0); play(!calm); renderProjects(); refreshContent(); route(); loadContent(); loadProjects();
+setSize(1); showSlide(0); play(!calm); fall(!calm); renderProjects(); refreshContent(); route(); loadContent(); loadProjects();
 setInterval(() => { if (!document.hidden) loadProjects(); }, 15000);
 /* Tailwind 적용이 끝난 뒤, 주소에 지정된 위치로 한 번 더 맞춥니다. */
 addEventListener("load", () => { if (view === "homeView" && location.hash.length > 1 && !location.hash.startsWith("#/")) setTimeout(() => goTo(location.hash.slice(1)), 150); });
