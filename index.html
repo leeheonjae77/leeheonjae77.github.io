@@ -806,7 +806,9 @@ const iconLink = l => `<li><a href="${esc(l.url)}" ${l.url.startsWith("mailto:")
 $$("[data-social]").forEach(el => { el.innerHTML = [{ label: "이메일", icon: "fa-solid fa-envelope", url: "mailto:" + SITE.email }, ...SITE.social.filter(l => l.url)].map(l => iconLink(l)).join(""); });
 
 /* 첫 화면 명산 사진 */
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* 기기에서 움직임을 꺼 두었으면 멈춘 채로 시작합니다. 아래 단추로 고른 값은 기억해 두고 먼저 따릅니다. */
+const motionPref = v => { try { return v === undefined ? localStorage.getItem("blog.motion") : localStorage.setItem("blog.motion", v); } catch (e) { return null; } };
+const calm = motionPref() ? motionPref() === "off" : matchMedia("(prefers-reduced-motion: reduce)").matches;
 let slide = -1, timer = null;
 $("#slides").innerHTML = HERO.map(h => `<img class="slide" alt="" style="object-position:${h[4]}">`).join("");
 $("#hBtns").innerHTML = HERO.map((h, i) => `<button type="button" data-slide="${i}" class="min-h-11 border-b-2 border-transparent px-2.5 text-base font-medium text-white/85 hover:text-white aria-pressed:border-sun aria-pressed:font-bold aria-pressed:text-white sm:px-3">${esc(h[1])}</button>`).join("");
@@ -821,10 +823,10 @@ function showSlide(i) {
 function play(on) {
   clearInterval(timer); timer = on ? setInterval(() => { if (!document.hidden && view === "homeView") showSlide((slide + 1) % HERO.length); }, 8000) : null;
   $("#hPause").innerHTML = `<i class="fa-solid ${on ? "fa-pause" : "fa-play"}" aria-hidden="true"></i>`;
-  $("#hPause").setAttribute("aria-label", on ? "사진 자동 넘김 멈추기" : "사진 자동 넘김 시작");
+  $("#hPause").setAttribute("aria-label", on ? "사진 넘김과 단풍잎 멈추기" : "사진 넘김과 단풍잎 시작");
 }
-$("#hBtns").addEventListener("click", e => { const b = e.target.closest("[data-slide]"); if (b) { showSlide(+b.dataset.slide); play(false); } });
-$("#hPause").addEventListener("click", () => { play(!timer); fall(!!timer); });
+$("#hBtns").addEventListener("click", e => { const b = e.target.closest("[data-slide]"); if (b) { showSlide(+b.dataset.slide); play(!!timer); } });
+$("#hPause").addEventListener("click", () => { const on = !leafRun; play(on); fall(on); motionPref(on ? "on" : "off"); });
 
 /* 첫 화면에 흩날리는 단풍잎 */
 const LEAF = (() => { // 다섯 갈래 단풍잎 모양
