@@ -303,6 +303,15 @@
       </div>
     </div>
     <div class="mx-auto -mt-16 max-w-[1000px] px-5 pb-24 sm:px-8">
+      <!-- 방에 붙이는 외부 화면 (예: 주식 공부방의 시장 히트맵) -->
+      <section id="rEmbed" hidden aria-labelledby="rEmbedT" class="mb-12 rounded-lg bg-white p-5 shadow-[0_24px_60px_rgba(12,24,19,0.18)] sm:p-9">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <h2 id="rEmbedT" class="text-2xl font-bold tracking-tight"></h2>
+          <a id="rEmbedL" target="_blank" rel="noopener" class="rounded-md bg-blue px-5 py-3 font-bold text-white hover:bg-ink"><i class="fa-solid fa-up-right-from-square text-sm" aria-hidden="true"></i> 새 창에서 크게 보기</a>
+        </div>
+        <p id="rEmbedD" class="mt-3 text-base leading-relaxed text-sub"></p>
+        <div id="rEmbedBox" class="mt-5 h-[80vh] min-h-[560px] overflow-hidden rounded-lg bg-[#15171c]"></div>
+      </section>
       <section aria-labelledby="rPostsT" class="mb-12 rounded-lg bg-white p-5 shadow-[0_24px_60px_rgba(12,24,19,0.18)] sm:p-9">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <h2 id="rPostsT" class="text-2xl font-bold tracking-tight">이 방의 글</h2>
@@ -570,6 +579,7 @@ const ROOMS = [
   {
     id: "stock", title: "주식 공부방", cover: "terraces", bg: "#6b4a1e", fg: "#ffffff",
     desc: "용어를 익히고, 공부한 내용과 기록을 글로 남깁니다.",
+    embed: { title: "시장 히트맵", url: "https://market-heatmap-red.vercel.app/", desc: "칸 크기는 시가총액, 색은 등락률입니다. 종목을 누르면 차트가 열립니다. 투자 권유가 아닌 참고용입니다." },
     front: "용어", sub: "영문 또는 보조 설명",
     decks: [
       { name: "기본 용어", cards: [
@@ -862,7 +872,18 @@ function showRoom(r) {
     <div class="min-w-0"><h3 class="text-lg leading-snug"><a href="#/post/${esc(p.id)}" class="group-hover:text-blue after:absolute after:inset-0">${esc(p.title)}</a></h3><p class="mt-1 line-clamp-1 text-base text-sub">${esc(p.summary)}</p><time datetime="${esc(p.date)}" class="text-base text-sub">${dateOf(p.date)}</time></div></li>`).join("") || `<li class="py-4 text-sub">아직 올린 글이 없습니다.</li>`;
   $("#memo").value = store.memo[r.id] || "";
   $("#memoNote").textContent = canSave ? "입력하면 자동으로 저장됩니다. " + SAVED : "이 브라우저에서는 저장할 수 없습니다. 화면을 닫으면 사라집니다.";
-  note(""); renderRoom();
+  showEmbed(r.embed); note(""); renderRoom();
+}
+/* 방을 벗어나면 화면을 떼어 내어 시세 조회를 멈춥니다. */
+function showEmbed(m) {
+  const box = $("#rEmbedBox"), now = box.firstElementChild;
+  $("#rEmbed").hidden = !m;
+  if (!m) { box.replaceChildren(); return; }
+  $("#rEmbedT").textContent = m.title; $("#rEmbedD").textContent = m.desc; $("#rEmbedL").href = m.url;
+  if (now && now.src === m.url) return;
+  const f = document.createElement("iframe");
+  f.src = m.url; f.title = m.title; f.className = "block h-full w-full border-0";
+  box.replaceChildren(f);
 }
 const note = t => { $("#rNote").textContent = t; };
 function renderRoom() {
@@ -999,6 +1020,7 @@ document.addEventListener("click", e => {
 });
 function openView(id, title) {
   VIEWS.forEach(v => { $("#" + v).hidden = v !== id; });
+  if (id !== "roomView") showEmbed(null);
   $("#progress").hidden = id !== "postView";
   document.title = title ? `${title} | ${SITE.title}` : SITE.title;
   if ("speechSynthesis" in window) speechSynthesis.cancel();
