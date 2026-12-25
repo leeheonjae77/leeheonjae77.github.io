@@ -13,6 +13,18 @@ window.BLOG_CONTENT = {
    "cover": "uploads/pmy2bj6v6o3os.jpg",
    "body": "<img src=\"uploads/pmy2bj6v6o3os.jpg\" alt=\"\">",
    "updated": "2026-12-25T01:35:26.606Z"
+  },
+  {
+   "id": "pmy2e0bxd73ts",
+   "category": "",
+   "room": "chinese",
+   "date": "2026-12-25",
+   "title": "중국어 입문 핵심",
+   "summary": "",
+   "auto": true,
+   "cover": "uploads/pmy2borqi6m0l.jpg",
+   "body": "<img src=\"uploads/pmy2borqi6m0l.jpg\" alt=\"\">",
+   "updated": "2026-12-25T02:44:31.969Z"
   }
  ]
 };
