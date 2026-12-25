@@ -191,20 +191,9 @@
       </aside>
     </div>
 
-    <!-- 블로그 글 목록 -->
-    <section id="posts" aria-labelledby="postsTitle" class="mx-auto max-w-[1180px] px-5 py-20 sm:px-8 md:py-28">
-      <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-        <h2 id="postsTitle" class="text-3xl font-bold tracking-tight sm:text-4xl">새로 쓴 글</h2>
-        <a href="#/write/new" class="owner-only order-last w-fit rounded-md bg-blue px-5 py-3 font-bold text-white hover:bg-ink"><i class="fa-solid fa-pen text-sm" aria-hidden="true"></i> 글쓰기</a>
-        <div id="tabs" role="group" aria-label="카테고리 선택" class="flex flex-wrap gap-2"></div>
-      </div>
-      <p id="count" role="status" class="sr-only"></p>
-      <div id="grid" class="mt-9 grid gap-x-7 gap-y-12 sm:grid-cols-2 md:grid-cols-3"></div>
-    </section>
-
     <!-- 명산 기행 -->
-    <section id="mountains" aria-labelledby="mtTitle" class="bg-mist">
-      <div class="mx-auto max-w-[1180px] px-5 py-20 sm:px-8 md:py-28">
+    <section id="mountains" aria-labelledby="mtTitle" class="-mt-16 bg-mist">
+      <div class="mx-auto max-w-[1180px] px-5 pb-20 pt-32 sm:px-8 md:pb-28 md:pt-40">
         <h2 id="mtTitle" class="text-3xl sm:text-[2.6rem]">명산과 바다</h2>
         <p class="mt-4 max-w-[46em] text-[17px] leading-[1.85] text-sub">우리나라와 중국의 이름난 산, 그리고 가 보고 싶은 바다를 계절별로 모았습니다. 사진을 누르면 크게 볼 수 있습니다.</p>
         <div id="mtTabs" role="group" aria-label="계절 고르기" class="mt-7 flex flex-wrap gap-2"></div>
@@ -233,6 +222,17 @@
       </div>
       <p class="mt-4 max-w-[46em] text-[17px] leading-[1.8] text-sub">방마다 글과 자료를 모으고, 단어 카드와 퀴즈로 익힙니다.</p>
       <div id="roomGrid" class="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- 블로그 글 목록 -->
+    <section id="posts" aria-labelledby="postsTitle" class="mx-auto max-w-[1180px] px-5 py-20 sm:px-8 md:py-28">
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <h2 id="postsTitle" class="text-3xl font-bold tracking-tight sm:text-4xl">새로 쓴 글</h2>
+        <a href="#/write/new" class="owner-only order-last w-fit rounded-md bg-blue px-5 py-3 font-bold text-white hover:bg-ink"><i class="fa-solid fa-pen text-sm" aria-hidden="true"></i> 글쓰기</a>
+        <div id="tabs" role="group" aria-label="카테고리 선택" class="flex flex-wrap gap-2"></div>
+      </div>
+      <p id="count" role="status" class="sr-only"></p>
+      <div id="grid" class="mt-9 grid gap-x-7 gap-y-12 sm:grid-cols-2 md:grid-cols-3"></div>
     </section>
 
     <!-- 소개(About) -->
@@ -872,7 +872,7 @@ new IntersectionObserver(e => { leafSeen = e[0].isIntersecting; }).observe(lc);
 
 /* 명산과 바다, 사진 출처 */
 const WIKI = "https://upload.wikimedia.org/wikipedia/commons/thumb/", MT_TAGS = ["전체", "봄", "여름", "가을", "겨울", "바다"], MT_STEP = 12;
-const SHOTS = MOUNTAINS.map(m => ({ name: m[1], hanja: m[2], place: "중국 " + m[3], desc: m[4], ...PHOTOS[m[0]], where: m[1] })).concat((window.GALLERY || []).map(g => {
+const SHOTS = MOUNTAINS.map(m => ({ ...PHOTOS[m[0]], name: m[1], hanja: m[2], place: "중국 " + m[3], desc: m[4], where: m[1] })).concat((window.GALLERY || []).map(g => {
   const f = g.path.split("/").pop(); return { ...g, where: g.name, src: `${WIKI}${g.path}/960px-${f}`, big: `${WIKI}${g.path}/1920px-${f}`, page: "https://commons.wikimedia.org/wiki/File:" + f };
 }));
 /* 전체에서는 계절이 골고루 섞이게 놓습니다. */
