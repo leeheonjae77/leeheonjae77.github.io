@@ -63,6 +63,18 @@ window.BLOG_CONTENT = {
    "updated": "2026-12-25T19:41:07.000Z"
   },
   {
+   "id": "pvi20261225",
+   "category": "",
+   "room": "vietnamese",
+   "date": "2026-12-25",
+   "title": "[베트남어 마스터 Day 1] 오늘의 필수 단어 10개",
+   "summary": "오늘의 단어 xin chào · tôi · bạn · là · có · không · vâng · cảm ơn · tên · công nhân : 그림으로 보는 뜻·성조·한자어·발음 연상, 대화와 퀴즈",
+   "auto": false,
+   "cover": "halong",
+   "body": "<p>Day 1 · 12월 25일(금) · 1~10번 단어. 그림부터 보고, 아래 한 줄만 읽으면 돼요.</p>\n<h2>베트남어 첫걸음: 성조 6개와 한자어</h2>\n<img src=\"uploads/vi-d001-tones.svg\" alt=\"베트남어 성조 6개 그림\">\n<img src=\"uploads/vi-d001-hv.svg\" alt=\"한국 한자음과 베트남 한자음 받침 대응 그림\">\n<h2>1. xin chào [씬 짜오] · 안녕하세요 (만날 때 인사)</h2>\n<img src=\"uploads/vi-d001-01.svg\" alt=\"xin chào 반가워요! 그림, 발음 씬 짜오\">\n<p><strong>한 줄 정리</strong> 만날 때 하는 기본 인사. 아침·저녁 상관없이 써요.</p>\n<blockquote>Xin chào mọi người!<br>[씬 짜오 모이 응어이!]<br>여러분, 안녕하세요!</blockquote>\n<h2>2. tôi [또이] · 저, 나</h2>\n<img src=\"uploads/vi-d001-02.svg\" alt=\"tôi 바로 나! 그림, 발음 또이\">\n<p><strong>한 줄 정리</strong> 나를 가리키는 가장 기본 말. 윗사람에게도 쓸 수 있어요.</p>\n<blockquote>Tôi là công nhân mới.<br>[또이 라 꽁 년 머이.]<br>저는 새로 온 직원이에요.</blockquote>\n<h2>3. bạn [반] · 친구, 너(또래에게)</h2>\n<img src=\"uploads/vi-d001-03.svg\" alt=\"bạn 손잡은 짝꿍 그림, 발음 반\">\n<p><strong>한 줄 정리</strong> 친구라는 뜻이고, 처음 만난 또래를 부를 때도 써요.</p>\n<blockquote>Bạn tên là gì?<br>[반 뗀 라 지?]<br>이름이 뭐예요?</blockquote>\n<h2>4. là [라] · ~이다</h2>\n<img src=\"uploads/vi-d001-04.svg\" alt=\"là 나 = 직원 그림, 발음 라\">\n<p><strong>한 줄 정리</strong> 'A là B' = A는 B예요. 이름·직업·물건을 말할 때.</p>\n<blockquote>Đây là nhà máy.<br>[더이 라 냐 마이.]<br>여기는 공장이에요.</blockquote>\n<h2>5. có [꺼] · 있다, 가지다</h2>\n<img src=\"uploads/vi-d001-05.svg\" alt=\"có 손에 있어요 그림, 발음 꺼\">\n<p><strong>한 줄 정리</strong> 물건이 있을 때. 'có … không?' 하면 '있어요?' 질문.</p>\n<blockquote>Bạn có găng tay không?<br>[반 꺼 강 따이 콩?]<br>장갑 있어요?</blockquote>\n<blockquote>Có.<br>[꺼.]<br>네, 있어요.</blockquote>\n<h2>6. không [콩] · 아니다, 없다 / 숫자 0</h2>\n<img src=\"uploads/vi-d001-06.svg\" alt=\"không 텅 비었어요 그림, 발음 콩\">\n<p><strong>한 줄 정리</strong> 부정할 때(아니요, 안 해요), 질문 끝에 붙이면 '~해요?'</p>\n<blockquote>Tôi không hiểu.<br>[또이 콩 히에우.]<br>저는 이해 못 했어요.</blockquote>\n<h2>7. vâng [벙] · 네 (대답)</h2>\n<img src=\"uploads/vi-d001-07.svg\" alt=\"vâng 끄덕끄덕 네! 그림, 발음 벙\">\n<p><strong>한 줄 정리</strong> 윗사람 말에 '네' 하고 대답할 때. 공손한 느낌이에요.</p>\n<blockquote>Vâng, tôi hiểu rồi.<br>[벙, 또이 히에우 조이.]<br>네, 알겠어요.</blockquote>\n<h2>8. cảm ơn [깜 언] · 고맙습니다</h2>\n<img src=\"uploads/vi-d001-08.svg\" alt=\"cảm ơn 고마운 선물 그림, 발음 깜 언\">\n<p><strong>한 줄 정리</strong> 한자로 감은(感恩): 은혜를 느낀다 → 고맙습니다.</p>\n<blockquote>Cảm ơn bạn nhiều!<br>[깜 언 반 니에우!]<br>정말 고마워요!</blockquote>\n<h2>9. tên [뗀] · 이름</h2>\n<img src=\"uploads/vi-d001-09.svg\" alt=\"tên 이름표 그림, 발음 뗀\">\n<p><strong>한 줄 정리</strong> 'Tên tôi là …' = 제 이름은 …이에요.</p>\n<blockquote>Tên tôi là Lan.<br>[뗀 또이 라 란.]<br>제 이름은 란이에요.</blockquote>\n<h2>10. công nhân [꽁 년] · 근로자, 공장 직원</h2>\n<img src=\"uploads/vi-d001-10.svg\" alt=\"công nhân 안전모 쓴 직원 그림, 발음 꽁 년\">\n<p><strong>한 줄 정리</strong> 한자로 공인(工人): 공장에서 일하는 사람.</p>\n<blockquote>Công nhân phải đội mũ bảo hiểm.<br>[꽁 년 파이 도이 무 바오 히엠.]<br>직원은 안전모를 꼭 써야 해요.</blockquote>\n<h2>오늘의 미니 대화</h2>\n<img src=\"uploads/vi-d001-dlg.svg\" alt=\"오늘의 미니 대화 말풍선 그림\">\n<h2>복습 퀴즈</h2>\n<ol><li>\"Tôi ___ găng tay.\" (저는 장갑이 있어요.) 빈칸에 들어갈 말은?<br>① là ② có ③ không</li><li>cảm ơn(고맙습니다)은 어떤 한자어일까요?<br>① 感恩 (감은) ② 工人 (공인) ③ 空 (공)</li><li>bạn 아래의 점(.)은 어떤 성조일까요?<br>① 쭉 올라가요 ② 낮고 짧게 뚝 ③ 평평하게</li></ol>\n<p><strong>정답과 해설</strong></p>\n<ol><li>② có: là는 '~이다', có는 '있다·가지다'. 물건을 가지고 있을 때는 có.</li><li>① 感恩 (감은): 感 감 → cảm, 恩 은 → ơn. 받침 ㅁ이 m으로 그대로 남았어요.</li><li>② 낮고 짧게 뚝: 아래 점은 nặng 성조예요. 낮게 짧게 소리 내고 목에서 끊어요.</li></ol>",
+   "updated": "2026-12-25T21:20:48.000Z"
+  },
+  {
    "id": "pvi20261226",
    "category": "",
    "room": "vietnamese",
