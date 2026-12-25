@@ -124,6 +124,7 @@
         <div id="roomList" hidden data-room-links class="absolute left-1/2 top-full w-44 -translate-x-1/2 rounded-lg bg-white p-2 text-ink shadow-[0_18px_40px_rgba(12,24,19,0.3)]"></div>
       </div>
       <a href="#about" class="py-2 hover:text-sun">소개</a>
+      <a href="#/board" class="py-2 hover:text-sun">게시판</a>
       <a href="#contact" class="py-2 hover:text-sun">연락처</a>
       <a href="#/write" class="owner-only rounded-md bg-sun px-4 py-2 font-bold text-ink hover:bg-white"><i class="fa-solid fa-pen text-sm" aria-hidden="true"></i> 글쓰기</a>
     </nav>
@@ -138,6 +139,7 @@
     <p class="py-2.5">공부방</p>
     <div data-room-links class="grid grid-cols-2 gap-x-2 rounded-lg bg-white p-2 text-base font-semibold text-ink"></div>
     <a href="#about" class="mt-1 block py-2.5">소개</a>
+    <a href="#/board" class="block py-2.5">게시판</a>
     <a href="#contact" class="block py-2.5">연락처</a>
     <a href="#/write" class="owner-only mt-3 block rounded-md bg-sun px-4 py-3 text-center text-ink"><i class="fa-solid fa-pen text-base" aria-hidden="true"></i> 글쓰기</a>
   </nav>
@@ -244,6 +246,7 @@
           <h2 id="contactTitle" class="text-3xl font-bold tracking-tight sm:text-4xl">이야기를 나눠 주세요</h2>
           <p class="mt-5 max-w-[30em] text-[17px] leading-[1.85]">글에 대한 의견이나 궁금한 점, 함께하고 싶은 일이 있다면 편하게 보내 주세요. 확인하는 대로 답장드리겠습니다.</p>
           <a data-email class="mt-5 inline-block break-all border-b-[3px] border-sun pb-1 text-xl font-bold hover:text-sun"></a>
+          <p class="mt-8"><a href="#/board" class="inline-block rounded-md bg-sun px-6 py-3.5 font-bold text-ink hover:bg-white">자유 게시판에 글 남기기</a></p>
         </div>
         <form id="contactForm" class="space-y-5 rounded-lg bg-white p-6 text-ink sm:p-9">
           <div><label for="cName" class="block font-bold">이름</label>
@@ -355,6 +358,62 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- ===== 자유 게시판 화면 ===== -->
+  <div id="boardView" hidden>
+    <div class="mx-auto max-w-[1000px] px-5 py-14 sm:px-8 md:py-20">
+      <h1 id="bTitle" tabindex="-1" class="border-b-2 border-blue pb-5 text-3xl font-bold sm:text-4xl">자유 게시판</h1>
+      <p id="bNote" role="status" class="mt-4 min-h-6 text-base text-sub"></p>
+
+      <div id="bListBox">
+        <form id="bSearch" role="search" class="mt-3 flex justify-center bg-mist px-4 py-5">
+          <input id="bQ" type="search" maxlength="50" aria-label="제목이나 이름으로 검색" placeholder="제목이나 이름으로 검색" class="min-w-0 flex-1 border-2 border-[#87938c] bg-white px-4 py-3 text-base sm:max-w-md">
+          <button type="submit" class="shrink-0 bg-ink px-6 font-bold text-white hover:bg-blue">검색</button>
+        </form>
+        <table class="mt-9 w-full table-fixed text-center text-base">
+          <thead class="border-b-2 border-ink"><tr>
+            <th scope="col" class="w-14 py-3 sm:w-20">번호</th><th scope="col" class="py-3">제목</th><th scope="col" class="hidden w-32 py-3 sm:table-cell">이름</th><th scope="col" class="hidden w-32 py-3 sm:table-cell">작성일</th><th scope="col" class="w-16 py-3 sm:w-24">조회수</th></tr></thead>
+          <tbody id="bRows"></tbody>
+        </table>
+        <div class="mt-7 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <button type="button" id="bPrev" class="min-h-11 rounded-md px-4 font-bold hover:bg-mist disabled:opacity-40">이전</button>
+            <span id="bPage" class="text-sub"></span>
+            <button type="button" id="bNext" class="min-h-11 rounded-md px-4 font-bold hover:bg-mist disabled:opacity-40">다음</button>
+          </div>
+          <a href="#/board/write" class="rounded-md bg-blue px-6 py-3 font-bold text-white hover:bg-ink disabled:opacity-60">글쓰기</a>
+        </div>
+      </div>
+
+      <div id="bReadBox" hidden>
+        <article class="border-b border-line">
+          <h2 id="bPT" class="mt-3 text-2xl leading-snug"></h2>
+          <p id="bPM" class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-line pb-5 text-base text-sub"></p>
+          <p id="bPB" class="min-h-40 whitespace-pre-wrap py-8 text-[17px] leading-[1.85]"></p>
+        </article>
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+          <a href="#/board" class="rounded-md bg-blue px-6 py-3 font-bold text-white hover:bg-ink disabled:opacity-60">목록</a>
+          <button type="button" id="bDel" aria-expanded="false" aria-controls="bDelForm" class="min-h-11 px-2 text-sub underline underline-offset-4 hover:text-ink">글 지우기</button>
+        </div>
+        <form id="bDelForm" hidden class="mt-4 flex flex-wrap items-center justify-end gap-3">
+          <input id="bDelPw" type="password" required minlength="4" maxlength="60" autocomplete="off" aria-label="글 비밀번호" placeholder="글 비밀번호" class="field max-w-52 text-base">
+          <button type="submit" class="min-h-12 rounded-md bg-seal px-5 font-bold text-white">이 글 지우기</button>
+        </form>
+      </div>
+
+      <form id="bWriteBox" hidden class="mt-3 space-y-5">
+        <p class="text-[17px] leading-[1.75]">가입하지 않아도 누구나 글을 남길 수 있습니다. 쓴 글은 모두에게 보이니 전화번호 같은 개인정보는 적지 마세요.</p>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div><label for="bName" class="block font-bold">이름</label><input id="bName" required maxlength="20" autocomplete="nickname" class="field mt-2 text-base"></div>
+          <div><label for="bPw" class="block font-bold">비밀번호</label><input id="bPw" type="password" required minlength="4" maxlength="60" autocomplete="off" placeholder="글을 지울 때 씁니다" class="field mt-2 text-base"></div>
+        </div>
+        <div hidden><label for="bSite">비워 두세요</label><input id="bSite" tabindex="-1" autocomplete="off"></div>
+        <div><label for="bSubj" class="block font-bold">제목</label><input id="bSubj" required maxlength="60" class="field mt-2 text-base"></div>
+        <div><label for="bText" class="block font-bold">내용</label><textarea id="bText" required maxlength="3000" rows="10" class="field mt-2 block resize-y text-base leading-relaxed"></textarea></div>
+        <div class="flex flex-wrap gap-3"><button type="submit" class="rounded-md bg-blue px-6 py-3 font-bold text-white hover:bg-ink disabled:opacity-60">등록</button><a href="#/board" class="rounded-md bg-mist px-6 py-3 font-bold hover:bg-line">취소</a></div>
+      </form>
     </div>
   </div>
 
@@ -998,9 +1057,66 @@ document.addEventListener("keydown", e => {
   if (!$("#mobileMenu").hidden) { toggleMenu(false); $("#menuBtn").focus(); }
 });
 
+/* ---------- 자유 게시판 : 글은 히트맵과 같은 서버(Vercel)의 api/board 에 저장됩니다. ---------- */
+const BOARD = "https://market-heatmap-red.vercel.app/api/board";
+let bNow = "", bPageNo = 1, bWord = "", bSeq = 0;
+async function boardApi(method, query, data) {
+  const fail = "게시판에 연결하지 못했습니다. 잠시 후 다시 해 주세요."; let res;
+  try { res = await fetch(BOARD + (query ? "?" + new URLSearchParams(query) : ""), { method, cache: "no-store", ...(data && { headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }) }); } catch (e) { throw Error(fail); }
+  const j = await res.json().catch(() => ({})); if (!res.ok) throw Error(j.error || fail); return j;
+}
+const bSay = t => { $("#bNote").textContent = t; };
+const bDate = (t, long) => new Date(t).toLocaleString("sv-SE", { timeZone: "Asia/Seoul" }).slice(0, long ? 16 : 10);
+const bOwner = p => p.owner ? ' <span class="rounded bg-sun px-1.5 py-0.5 text-sm font-bold text-ink">주인</span>' : "";
+async function loadBoard() {
+  const n = ++bSeq; bSay("글을 불러오는 중입니다.");
+  try {
+    const j = await boardApi("GET", { page: bPageNo, q: bWord }); if (n !== bSeq) return;
+    bPageNo = j.page; bSay(bWord ? `'${bWord}' 검색 결과 ${j.total}개` : `전체 글 ${j.total}개`);
+    $("#bRows").innerHTML = j.posts.map(p => `<tr class="border-b border-line hover:bg-mist"><td class="py-3.5 text-sub">${p.no}</td>
+      <td class="px-2 py-3.5 text-left"><a href="#/board/${esc(p.id)}" class="block truncate font-semibold text-blue underline-offset-4 hover:underline">${esc(p.title)}</a><span class="mt-1 block text-sm text-sub sm:hidden">${esc(p.name)}${bOwner(p)} · ${bDate(p.at)}</span></td>
+      <td class="hidden truncate px-1 py-3.5 sm:table-cell">${esc(p.name)}${bOwner(p)}</td><td class="hidden py-3.5 sm:table-cell">${bDate(p.at)}</td><td class="py-3.5">${p.views}</td></tr>`).join("") || `<tr class="border-b border-line"><td colspan="5" class="py-12 text-sub">${bWord ? "찾는 글이 없습니다." : "아직 글이 없습니다. 첫 글을 남겨 주세요."}</td></tr>`;
+    $("#bPage").textContent = `${j.page} / ${j.pages} 쪽`; $("#bPrev").disabled = j.page <= 1; $("#bNext").disabled = j.page >= j.pages;
+  } catch (e) { if (n === bSeq) { bSay(e.message); $("#bPrev").disabled = $("#bNext").disabled = true; } }
+}
+async function readBoard(id) {
+  const n = ++bSeq; bSay("글을 불러오는 중입니다."); for (const x of ["#bPT", "#bPM", "#bPB"]) $(x).textContent = "";
+  let seen = false; try { seen = !!sessionStorage.getItem("board." + id); sessionStorage.setItem("board." + id, "1"); } catch (e) {}   // 새로고침으로 조회수가 늘지 않게
+  try {
+    const { post: p } = await boardApi("GET", seen ? { id } : { id, v: 1 }); if (n !== bSeq) return;
+    bSay(""); $("#bPT").textContent = p.title; $("#bPB").textContent = p.text; $("#bDel").hidden = false; document.title = `${p.title} | ${SITE.title}`;
+    $("#bPM").innerHTML = `<span class="font-bold text-ink">${esc(p.name)}${bOwner(p)}</span><time>${bDate(p.at, true)}</time><span>조회 ${p.views}</span>`;
+  } catch (e) { if (n === bSeq) bSay(e.message); }
+}
+function openBoard(id) {
+  const write = id === "write", read = !!id && !write; bNow = read ? id : "";
+  $("#bListBox").hidden = !!id; $("#bReadBox").hidden = !read; $("#bWriteBox").hidden = !write;
+  $("#bDelForm").hidden = true; $("#bDelForm").reset(); $("#bDel").hidden = true; $("#bDel").setAttribute("aria-expanded", "false");
+  $("#bTitle").textContent = write ? "글쓰기" : "자유 게시판";
+  openView("boardView", write ? "글쓰기" : "자유 게시판"); jump(0); $("#bTitle").focus({ preventScroll: true });
+  if (read) readBoard(id); else if (write) { bSeq++; bSay(""); } else loadBoard();
+}
+$("#bSearch").addEventListener("submit", e => { e.preventDefault(); bWord = $("#bQ").value.trim(); bPageNo = 1; loadBoard(); });
+$("#bPrev").addEventListener("click", () => { bPageNo--; loadBoard(); });
+$("#bNext").addEventListener("click", () => { bPageNo++; loadBoard(); });
+$("#bWriteBox").addEventListener("submit", async e => {
+  e.preventDefault(); const b = $("#bWriteBox button"); if (b.disabled) return;
+  b.disabled = true; bSay("올리는 중입니다.");
+  try {
+    await boardApi("POST", null, { name: $("#bName").value, pw: $("#bPw").value, title: $("#bSubj").value, text: $("#bText").value, site: $("#bSite").value });
+    $("#bWriteBox").reset(); bWord = $("#bQ").value = ""; bPageNo = 1; location.hash = "#/board";
+  } catch (err) { bSay(err.message); jump(0); }
+  b.disabled = false;
+});
+$("#bDel").addEventListener("click", () => { const f = $("#bDelForm"); f.hidden = !f.hidden; $("#bDel").setAttribute("aria-expanded", !f.hidden); if (!f.hidden) $("#bDelPw").focus(); });
+$("#bDelForm").addEventListener("submit", async e => {
+  e.preventDefault(); bSay("지우는 중입니다.");
+  try { await boardApi("DELETE", null, { id: bNow, pw: $("#bDelPw").value }); location.hash = "#/board"; } catch (err) { bSay(err.message); jump(0); }
+});
+
 /* ---------- 화면 전환 : 주소의 #/post/…, #/project/…, #/room/… 을 읽습니다. ---------- */
 history.scrollRestoration = "manual";
-const VIEWS = ["homeView", "postView", "projView", "roomView", "writeView"];
+const VIEWS = ["homeView", "postView", "projView", "roomView", "boardView", "writeView"];
 let view = "homeView", homeScroll = null, jumpTo = null;
 const jump = y => window.scrollTo({ top: y, behavior: "instant" });
 const goTo = id => { const el = document.getElementById(id); jump(el && id !== "top" ? el.getBoundingClientRect().top + scrollY - 63 : 0); };
@@ -1047,6 +1163,8 @@ function showPost(p) {
 function route(refresh) {
   const w = location.hash.match(/^#\/write(?:\/(new|edit|room)(?:\/(.+))?)?$/);
   if (w) { let k = w[2] || ""; try { k = decodeURIComponent(k); } catch (e) {} openWrite(w[1], k, refresh === true); return; }
+  const bd = location.hash.match(/^#\/board(?:\/(\w+))?$/);
+  if (bd) { if (refresh !== true || view !== "boardView") openBoard(bd[1] || ""); return; }
   const m = location.hash.match(/^#\/(post|project|room)\/(.+)$/);
   if (m) {
     let id = m[2]; try { id = decodeURIComponent(id); } catch (e) {}
