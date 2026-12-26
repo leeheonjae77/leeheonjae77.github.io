@@ -97,6 +97,42 @@ window.BLOG_CONTENT = {
    "cover": "uploads/claude-20261226-1.png",
    "body": "<p>오늘은 새 소식 대신 꿀팁이에요. 클로드가 파일을 연결된 앱에 넣어 주고, 앱의 파일도 가져와요.</p><h2>커넥터로 파일 주고받기</h2><img src=\"uploads/claude-20261226-1.png\" alt=\"택배 모자를 쓴 로봇이 채팅 집에서 연결된 앱 창고로 파일 상자를 나르고, 처음만 허락 도장이 찍힌 그림, 그리고 파일 보내기 3단계 화면\"><p>만든 PDF·엑셀을 연결된 앱에 바로 넣어요. 앱마다 처음 한 번은 내가 허락해요.</p><p><strong>비유</strong> 클로드는 택배 기사, 허락은 처음 가는 창고에 찍는 내 도장이에요.</p><blockquote>방금 만든 주간 보고 PDF를 클라우드 저장소의 '주간보고' 폴더에 넣어 줘.</blockquote><p><strong>알아 둘 점</strong></p><ul><li>Pro·Max·Ultra는 처음부터 켜져 있어요. 팀·회사 플랜은 관리자가 켜야 해요.</li><li>파일 기능을 넣은 커넥터에서만 돼요. 직접 추가한 커넥터는 안 돼요.</li><li>보내기가 실패라고 나와도 다시 보내기 전에 앱을 먼저 열어 봐요.</li><li>채팅을 지워도 앱에 들어간 파일은 남아요. 믿을 수 있는 앱만 연결해요.</li></ul><p>출처: <a href=\"https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them\" target=\"_blank\" rel=\"noopener noreferrer\">Claude 도움말</a></p>",
    "updated": "2026-12-25T19:44:10.000Z"
+  },
+  {
+   "id": "pzhw20261227",
+   "category": "",
+   "room": "chinese",
+   "date": "2026-12-27",
+   "title": "[중국어 마스터 1주차 복습] Day 1~2 한자 20자 총정리",
+   "summary": "이번 주에 배운 한자 20자를 한 번에 복습하는 총정리와 퀴즈",
+   "auto": false,
+   "cover": "hwangsan",
+   "body": "<p>12월 27일(일) 주간 복습이에요. Day 1~2에 배운 한자를 한 번에 훑어봐요.</p>\n<h2>성조별로 한눈에 묶기</h2>\n<img src=\"uploads/zh-w01-tones.svg\" alt=\"성조별로 한눈에 묶기 그림\">\n<h2>헷갈리기 쉬운 짝 3쌍</h2>\n<img src=\"uploads/zh-w01-pairs.svg\" alt=\"헷갈리기 쉬운 짝 3쌍 그림\">\n<ul><li><strong>的</strong> (=) de [더] · 과녁 적 · ~의 (소유·꾸밈을 잇는 말)</li><li><strong>一</strong> (=) yī [이] · 한 일 · 하나, 1</li><li><strong>不</strong> (=) bù [뿌] · 아닐 불(부) · 아니다, ~하지 않다 (부정)</li><li><strong>是</strong> (=) shì [스] · 옳을 시 / 이 시 · ~이다, 맞다</li><li><strong>了</strong> (=) le [러] · 마칠 료 · ~했다 (완료), 끝나다</li><li><strong>人</strong> (=) rén [런] · 사람 인 · 사람</li><li><strong>在</strong> (=) zài [짜이] · 있을 재 · (어디에) 있다, ~에서, ~하는 중</li><li><strong>有</strong> (=) yǒu [여우] · 있을 유 · 가지고 있다, 있다</li><li><strong>我</strong> (=) wǒ [워] · 나 아 · 나, 저</li><li><strong>他</strong> (=) tā [타] · 다를 타 · 그, 그 사람 (남자)</li><li><strong>这</strong> (這) zhè [쩌] · 이 저 · 이, 이것</li><li><strong>为</strong> (為) wèi/wéi [웨이] · 할 위 · ~을 위하여, 하다, ~이 되다</li><li><strong>之</strong> (=) zhī [즈] · 갈 지 · ~의 (글말), 가다</li><li><strong>来</strong> (來) lái [라이] · 올 래 · 오다</li><li><strong>大</strong> (=) dà [따] · 큰 대 · 크다</li><li><strong>以</strong> (=) yǐ [이] · 써 이 · ~로써, ~(으)로</li><li><strong>个</strong> (個) gè [거] · 낱 개 · 개, 명 (하나씩 세는 말)</li><li><strong>中</strong> (=) zhōng/zhòng [쭝] · 가운데 중 · 가운데, 중국</li><li><strong>上</strong> (=) shàng [샹] · 윗 상 · 위, 오르다, 지난(~)</li><li><strong>们</strong> (們) men [먼] · 들 문 · ~들 (사람의 여럿)</li></ul>\n<h2>복습 퀴즈</h2>\n<ol><li>他明天___工厂。(그분은 내일 공장에 와요)<br>① 来 ② 有 ③ 大</li><li>老板___办公室吗？(사장님 사무실에 계세요?)<br>① 在 ② 有</li><li>我们___中国人。(우리는 중국 사람이 아니에요)<br>① 不是 ② 没有 ③ 不在</li><li>'왜'를 중국어로 하면?<br>① 这个 ② 为什么 ③ 以后</li><li>可以 kěyǐ 의 실제 발음은?<br>① kěyǐ 그대로 ② kéyǐ [커↗이]</li><li>둘 다 1성(높고 평평)인 짝은?<br>① 中 · 他 ② 人 · 来 ③ 我 · 有</li><li>三天之后 의 뜻은?<br>① 사흘 전 ② 사흘 뒤 ③ 사흘 동안</li><li>'세 개 주세요'는?<br>① 我要三个。 ② 我是三个。</li><li>간체와 번체 모양이 다른 글자는?<br>① 这 ② 人 ③ 上</li><li>사람이 팔다리를 쫙 벌린 모습에서 나온 한자는?<br>① 人 ② 大 ③ 中</li></ol>\n<p><strong>정답과 해설</strong></p>\n<ol><li>① 来: 来 lái [라이] = 오다.</li><li>① 在: 사람이 '어디에' 있는지는 在 zài [짜이]. 물건을 '가지고' 있는지는 有.</li><li>① 不是: '~이 아니다'는 不是 bú shì [부 스].</li><li>② 为什么: wèishénme [웨이션머]. 这个 = 이것, 以后 = 이후.</li><li>② kéyǐ [커↗이]: 3성이 두 번 이어지면 앞의 3성은 2성으로 읽어요.</li><li>① 中 · 他: 他 · zhōng [쭝], tā [타]. 人·来는 2성, 我·有는 3성.</li><li>② 사흘 뒤: 之后 zhīhòu [즈허우] = ~한 뒤에.</li><li>① 我要三个。: Wǒ yào sān ge [워 야오 싼 거]. 是는 '~이다'라서 맞지 않아요.</li><li>① 这: 번체는 這. 이번 주에 번체가 다른 글자는 这(這)·为(為)·来(來)·个(個)·们(們) 5자예요.</li><li>② 大: dà [따] = 크다. 人은 옆으로 선 사람 모습이에요.</li></ol>",
+   "updated": "2026-12-26T20:06:52.000Z"
+  },
+  {
+   "id": "pviw20261227",
+   "category": "",
+   "room": "vietnamese",
+   "date": "2026-12-27",
+   "title": "[베트남어 마스터 1주차 복습] Day 1~2 단어 20개 총정리",
+   "summary": "이번 주에 배운 베트남어 단어 20개를 한 번에 복습하는 총정리와 퀴즈",
+   "auto": false,
+   "cover": "halong",
+   "body": "<p>12월 27일(일) 주간 복습이에요. Day 1~2에 배운 단어를 한 번에 훑어봐요.</p>\n<h2>한눈에 보기: 5묶음</h2>\n<img src=\"uploads/vi-w01-groups.svg\" alt=\"베트남어 1주차 단어 20개를 인사, 기본 말, 묻는 말, 사람, 부르는 말로 묶은 그림\">\n<ul><li><strong>xin chào</strong> [씬 짜오] · 안녕하세요 (만날 때 인사)</li><li><strong>tôi</strong> [또이] · 저, 나</li><li><strong>bạn</strong> [반] · 친구, 너(또래에게)</li><li><strong>là</strong> [라] · ~이다</li><li><strong>có</strong> [꺼] · 있다, 가지다</li><li><strong>không</strong> [콩] · 아니다, 없다 / 숫자 0</li><li><strong>vâng</strong> [벙] · 네 (대답)</li><li><strong>cảm ơn</strong> [깜 언] · 고맙습니다</li><li><strong>tên</strong> [뗀] · 이름</li><li><strong>công nhân</strong> [꽁 년] · 근로자, 공장 직원</li><li><strong>xin lỗi</strong> [씬 로이] · 미안합니다, 실례합니다</li><li><strong>anh</strong> [아잉] · 형·오빠, 남자 윗사람을 부르는 말</li><li><strong>chị</strong> [찌] · 언니·누나, 여자 윗사람을 부르는 말</li><li><strong>em</strong> [앰] · 동생, 아랫사람을 부르는 말</li><li><strong>ông</strong> [옹] · 할아버지, 남자 어른</li><li><strong>bà</strong> [바] · 할머니, 여자 어른</li><li><strong>người</strong> [응어이] · 사람</li><li><strong>gì</strong> [지] · 무엇</li><li><strong>ai</strong> [아이] · 누구</li><li><strong>đâu</strong> [더우] · 어디</li></ul>\n<h2>복습 퀴즈</h2>\n<ol><li>cảm ơn [깜 언]의 뜻은?<br>① 미안합니다 ② 고맙습니다 ③ 안녕하세요</li><li>'누구?'를 묻는 말은?<br>① gì [지] ② đâu [더우] ③ ai [아이]</li><li>공장 직원(근로자)을 뜻하는 말은?<br>① công nhân [꽁 년] ② người [응어이] ③ bạn [반]</li><li>'아니다·없다'와 숫자 0을 함께 뜻하는 말은?<br>① có [꺼] ② không [콩] ③ là [라]</li><li>할머니(여자 어른)를 부르는 말은?<br>① ông [옹] ② bà [바] ③ tên [뗀]</li></ol>\n<p><strong>정답과 해설</strong></p>\n<ol><li>② 고맙습니다: cảm(感 느낄 감) + ơn(恩 은혜 은) = 고맙습니다. 미안합니다는 xin lỗi, 안녕하세요는 xin chào.</li><li>③ ai [아이]: gì = 무엇, đâu = 어디, ai = 누구.</li><li>① công nhân [꽁 년]: công(工 장인 공) + nhân(人 사람 인) = 공인, 일하는 사람. người는 그냥 '사람', bạn은 '친구'.</li><li>② không [콩]: không은 空(빌 공)에서 온 말이라 '비었다 → 없다, 0'. có는 '있다', là는 '~이다'.</li><li>② bà [바]: bà(婆 할미 파) = 할머니, ông(翁 늙은이 옹) = 할아버지, tên = 이름.</li></ol>",
+   "updated": "2026-12-26T20:06:52.000Z"
+  },
+  {
+   "id": "pclaude20261227",
+   "category": "",
+   "room": "ai",
+   "date": "2026-12-27",
+   "title": "클로드 공부방 12월 27일: API 키, 채팅창에 붙여 넣지 마세요",
+   "summary": "브라우저 작업 중 사이트가 API 키·PIN을 물으면, 채팅 말고 클로드가 띄우는 안전 양식에 넣어요.",
+   "auto": false,
+   "cover": "meili",
+   "body": "<p>오늘은 새 소식 대신 꿀팁이에요. 브라우저 작업 중 사이트가 API 키·PIN을 물으면, 채팅 말고 클로드가 띄우는 \"안전 양식\"에 넣어요.</p>\n<h2>그림으로 보기</h2>\n<img src=\"uploads/claude-20261227-1.svg\" alt=\"채팅창에 쓴 키는 기록에 남고, 안전 양식 금고에 넣은 키는 브라우저가 사이트 칸에 대신 채우는 그림\">\n<p><strong>한 줄 정리</strong> 키는 채팅창이 아니라 안전 양식(금고)에 넣어요.</p>\n<p><strong>비유로 보면</strong> 집 열쇠를 단체 대화방에 올리지 않고, 관리실 금고에 맡기면 관리인이 문만 열어 주는 것과 같아요.</p>\n<h2>채팅 vs 안전 양식</h2>\n<ul><li><strong>대화 기록:</strong> 채팅에 붙여 넣으면 그대로 남음 → 안전 양식은 대화에 안 남도록 설계</li><li><strong>쓰는 곳:</strong> 데스크톱 앱 내장 브라우저 · Claude in Chrome · 클라우드 브라우저</li><li><strong>주의:</strong> 사이트가 화면에 키를 보여 주면 클로드도 읽을 수 있어요</li></ul>\n<h2>따라 해 보기</h2>\n<ol><li><strong>입력하기:</strong> 데스크톱 앱(최신 버전)에서 \"내장 브라우저로 그 사이트에서 조회해 줘. 키를 물으면 안전 양식으로 받아 줘.\"</li><li><strong>화면 보기:</strong> 사이트가 키를 물으면 채팅 안에 양식 카드가 떠요. 버튼은 Enter API key(키 입력) / Dismiss(닫기)</li><li><strong>확인하고 넣기:</strong> 양식에 적힌 사이트 주소가 맞는지 먼저 보고, 맞을 때만 키를 넣어요.</li><li><strong>화면 보기:</strong> 브라우저가 사이트 칸을 채우고 일을 계속해요. 채팅에는 키가 보이지 않아요.</li></ol>\n<blockquote>양식이 안 뜨는 사이트도 있어요. 그럴 땐 사이트에 직접 넣고, 채팅에는 쓰지 않아요.</blockquote>\n<h2>업무에 바로 쓰는 말</h2>\n<blockquote>🙋 조회 페이지에서 API 키를 넣으래. 키는 채팅에 안 쓸게.<br>🤖 안전 양식을 띄웠어요. 양식에 적힌 사이트 주소가 맞는지 보고 넣어 주세요.</blockquote>\n<p><strong>쓸 수 있는 곳</strong> Pro·Max·Ultra(차례로 적용), 조건이 맞는 Team·Enterprise. PIN·보안 질문 답·API 키 모두 같은 방식이에요.</p>\n<p>출처: <a href=\"https://claude.com/changelog/secure-form-pins-and-api-keys\" target=\"_blank\" rel=\"noopener noreferrer\">Claude 변경 기록: 안전 양식(PIN·API 키)</a></p>",
+   "updated": "2026-12-26T20:06:52.000Z"
   }
  ]
 };

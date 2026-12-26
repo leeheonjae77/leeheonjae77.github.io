@@ -1,0 +1,20 @@
+<svg role="img" aria-label="채팅창에 쓴 키는 기록에 남고, 안전 양식 금고에 넣은 키는 브라우저가 사이트 칸에 대신 채우는 그림" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 520" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif">
+<rect width="460" height="520" rx="18" fill="#fff"/>
+<rect x="20" y="20" width="420" height="140" rx="16" fill="#eee" stroke="#111" stroke-width="4"/>
+<text x="40" y="58" font-size="24" font-weight="900">채팅창</text>
+<rect x="40" y="76" width="250" height="56" rx="14" fill="#fff" stroke="#111" stroke-width="3"/>
+<text x="56" y="112" font-size="22">sk-ab12••••••</text>
+<circle cx="360" cy="104" r="40" fill="#fff" stroke="#111" stroke-width="5"/>
+<line x1="336" y1="80" x2="384" y2="128" stroke="#111" stroke-width="9"/><line x1="384" y1="80" x2="336" y2="128" stroke="#111" stroke-width="9"/>
+<text x="40" y="190" font-size="20" fill="#333">채팅에 쓰면 대화 기록에 남아요</text>
+<g transform="translate(70,215)"><circle cx="28" cy="28" r="24" fill="none" stroke="#111" stroke-width="7"/><rect x="48" y="22" width="80" height="13" fill="#111"/><rect x="104" y="35" width="11" height="18" fill="#111"/><rect x="120" y="35" width="8" height="12" fill="#111"/></g>
+<path d="M230 240 C300 240 320 270 320 300" fill="none" stroke="#111" stroke-width="6"/><polygon points="306,294 334,294 320,320" fill="#111"/>
+<rect x="150" y="325" width="290" height="120" rx="16" fill="#111"/>
+<rect x="172" y="350" width="62" height="70" rx="8" fill="#fff"/><path d="M184 352 v-16 a19 19 0 0 1 38 0 v16" fill="none" stroke="#fff" stroke-width="8"/>
+<circle cx="203" cy="380" r="8" fill="#111"/><rect x="199" y="382" width="8" height="20" fill="#111"/>
+<text x="250" y="378" font-size="26" font-weight="900" fill="#fff">안전 양식</text>
+<text x="250" y="412" font-size="21" fill="#fff">= 관리실 금고</text>
+<path d="M150 385 H80 V470" fill="none" stroke="#111" stroke-width="6"/><polygon points="66,464 94,464 80,490" fill="#111"/>
+<rect x="20" y="455" width="420" height="55" rx="12" fill="#fff" stroke="#111" stroke-width="3" stroke-dasharray="10 6"/>
+<text x="110" y="491" font-size="20">브라우저가 사이트 칸에 대신 채워요</text>
+</svg>
