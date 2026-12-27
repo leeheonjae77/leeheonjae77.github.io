@@ -1210,16 +1210,18 @@ function hangulOfVi(word) {
 }
 
 /* 크롬에 들어 있는 번역기. 없으면 null 을 돌려줍니다. */
+const within = (work, ms) => Promise.race([work, new Promise((ok, no) => setTimeout(() => no(new Error("응답 없음")), ms))]);
+let noTranslator = false;   // 응답하지 않는 번역기는 다시 부르지 않습니다.
 async function translateKo(lang, text, tell) {
-  if (!("Translator" in window)) return null;
+  if (noTranslator || !("Translator" in window)) return null;
   try {
     if (!translators[lang]) {
-      const pair = { sourceLanguage: lang, targetLanguage: "ko" }, state = await Translator.availability(pair);
+      const pair = { sourceLanguage: lang, targetLanguage: "ko" }, state = await within(Translator.availability(pair), 4000).catch(() => { noTranslator = true; return "unavailable"; });
       if (state === "unavailable") return null;
-      if (state !== "available") tell("번역기를 준비하고 있습니다. 처음 한 번만 시간이 걸립니다.");
+      if (state !== "available") tell("번역기를 준비하고 있습니다. 처음 한 번만 시간이 걸리며, 기다리지 않고 직접 적으셔도 됩니다.");
       translators[lang] = Translator.create(pair); translators[lang].catch(() => { translators[lang] = null; });
     }
-    return (await (await translators[lang]).translate(text)).trim() || null;
+    return (await within((await within(translators[lang], 120000)).translate(text), 15000)).trim() || null;
   } catch (e) { return null; }
 }
 const FILL_OK = "발음과 뜻을 채웠습니다. 고쳐 적으셔도 됩니다.";
@@ -1256,11 +1258,11 @@ async function autoFill() {
   }
   fill("aSub", got.sub.slice(0, 80)); fill("aBack", got.back);
   if (got.back) return tell(got.say);
-  tell("뜻을 찾고 있습니다.");
+  const byPart = got.parts.join("\n").slice(0, 500);   // 번역을 기다리는 동안 글자별 뜻을 먼저 보여 줍니다.
+  fill("aBack", byPart); tell("뜻을 찾고 있습니다.");
   const ko = await translateKo(lang, text, tell);
   if (run !== fillRun) return;
   if (ko) { fill("aBack", ko.slice(0, 500)); return tell("발음과 뜻을 채웠습니다. 뜻은 자동 번역이니 한 번 확인해 주세요."); }
-  fill("aBack", got.parts.join("\n").slice(0, 500));
   tell(got.parts.length ? `사전에 없는 말이라 ${lang === "zh" ? "글자" : "낱말"}별 뜻을 넣었습니다. 알맞게 고쳐 주세요.` : "뜻을 찾지 못했습니다. 직접 적어 주세요.");
 }
 $("#aHelp").addEventListener("click", e => { const b = e.target.closest("[data-near]"); if (b) { $("#aFront").value = b.dataset.near; $("#aFront").focus(); autoFill(); } });
