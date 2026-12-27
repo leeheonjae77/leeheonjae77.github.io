@@ -345,7 +345,8 @@
           <form id="addForm">
             <h2 class="text-2xl font-bold tracking-tight">카드 추가</h2>
             <label for="aFront" id="aFrontL" class="mt-5 block font-bold"></label>
-            <input id="aFront" required maxlength="80" class="mt-2 w-full rounded-lg border-2 border-[#87938c] px-4 py-3">
+            <input id="aFront" required maxlength="80" autocomplete="off" aria-describedby="aHelp" class="mt-2 w-full rounded-lg border-2 border-[#87938c] px-4 py-3">
+            <p id="aHelp" role="status" class="mt-2 text-base leading-relaxed text-sub empty:hidden"></p>
             <label for="aSub" id="aSubL" class="mt-4 block font-bold"></label>
             <input id="aSub" maxlength="80" class="mt-2 w-full rounded-lg border-2 border-[#87938c] px-4 py-3">
             <label for="aBack" class="mt-4 block font-bold">뜻 또는 설명</label>
@@ -534,6 +535,7 @@
   <details class="mx-auto max-w-[1180px] px-5 pb-10 text-base sm:px-8">
     <summary class="cursor-pointer py-2 font-semibold">사진과 음악 출처</summary>
     <p class="mt-2 leading-relaxed text-white/80">위키미디어 공용에 공개된 사진이며, 화면에 맞게 잘라서 보여 드립니다.</p>
+    <p class="mt-4 leading-relaxed text-white/80">중국어 카드의 한자 풀이는 <a class="underline underline-offset-4" href="hanja.js" target="_blank" rel="noopener">libhangul 한자 자료와 OpenCC</a>를 바탕으로 만들었습니다.</p>
     <ul id="credits" class="mt-3 grid gap-x-8 gap-y-2 leading-relaxed sm:grid-cols-2"></ul>
   </details>
 </footer>
@@ -1050,7 +1052,7 @@ function showRoom(r) {
   $("#rTop").style.cssText = `background:linear-gradient(90deg, rgba(10,20,16,.8), rgba(10,20,16,.25)), url("${bigOf(r.cover)}") center 42% / cover ${r.bg};color:#fff`;
   $("#rTitle").textContent = r.title; $("#rDesc").textContent = r.desc;
   $("#aFrontL").textContent = r.front; $("#aSubL").textContent = r.sub + " (선택)";
-  $("#addForm").reset();
+  $("#addForm").reset(); resetFill();
   $("#rWrite").href = "#/write/new/" + encodeURIComponent(r.id);
   $("#rPosts").innerHTML = posts.filter(p => p.room === r.id).map(p => `<li class="group relative flex items-center gap-4 py-4"><div class="cover h-20 w-28 shrink-0 overflow-hidden rounded-md">${coverOf(p.cover)}</div>
     <div class="min-w-0"><h3 class="text-lg leading-snug"><a href="#/post/${esc(p.id)}" class="group-hover:text-blue after:absolute after:inset-0">${esc(p.title)}</a></h3><p class="mt-1 line-clamp-1 text-base text-sub">${esc(p.summary)}</p><time datetime="${esc(p.date)}" class="text-base text-sub">${dateOf(p.date)}</time></div></li>`).join("") || `<li class="py-4 text-sub">아직 올린 글이 없습니다.</li>`;
@@ -1154,13 +1156,123 @@ $("#roomView").addEventListener("click", e => {
   else if (b.id === "nextQ") { quiz.n++; note(""); if (quiz.n < quiz.order.length) ask(); renderQuiz(); refocus("[data-opt], #again"); }
   else if (b.id === "again") { startQuiz(); renderQuiz(); }
 });
+/* ---------- 카드 자동 채우기 : 중국어나 베트남어를 적으면 발음과 뜻을 넣습니다. ---------- */
+const PINYIN_URL = "https://cdn.jsdelivr.net/npm/pinyin-pro@3.29.5/dist/index.js";
+const FILL_HELP = { zh: "한자를 적으면 발음과 뜻이 자동으로 채워집니다.", vi: "베트남어를 적으면 발음과 뜻이 자동으로 채워집니다. 성조 없이 적어도 찾아 드립니다." };
+const filled = { aSub: "", aBack: "" };   // 자동으로 넣은 값. 직접 고친 칸은 건드리지 않습니다.
+let fillRun = 0, fillTimer = null;
+const fillLibs = {}, translators = {};
+const fillLang = () => room ? { "zh-CN": "zh", "vi-VN": "vi" }[room.voice] || "" : "";
+const loadScript = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); no(new Error(src)); }; document.head.append(s); });
+const loadFillLibs = lang => fillLibs[lang] = fillLibs[lang] || Promise.all(lang === "zh" ? [window.pinyinPro ? 0 : loadScript(PINYIN_URL), window.HANJA ? 0 : loadScript("hanja.js")] : [window.VIET ? 0 : loadScript("vietnamese.js")]).catch(e => { fillLibs[lang] = null; throw e; });
+function resetFill() { fillRun++; clearTimeout(fillTimer); filled.aSub = filled.aBack = ""; $("#aHelp").textContent = FILL_HELP[fillLang()] || ""; }
+function fill(id, value) { const el = $("#" + id); if (el.value !== "" && el.value !== filled[id]) return false; el.value = filled[id] = value; return true; }
+
+/* 병음 한 음절을 한글로 옮깁니다. 예: zuǒ → 쭈어, xué → 쉬에 */
+const HAN_FIRST = { b: 7, p: 17, m: 6, f: 17, d: 3, t: 16, n: 2, l: 5, g: 0, k: 15, h: 18, j: 12, q: 14, x: 9, zh: 12, ch: 14, sh: 9, r: 5, z: 12, c: 14, s: 10 };   // 한글 첫소리 번호
+const HAN_FINAL = { a: "아", o: "오", e: "어", ai: "아이", ei: "에이", ao: "아오", ou: "어우", an: "안", en: "언", ang: "앙", eng: "엉", ong: "옹", i: "이", ia: "이아", ie: "이에", iao: "이아오", iu: "이우", ian: "이엔", in: "인", iang: "이앙", ing: "잉", iong: "이옹",
+  u: "우", ua: "와", uo: "우어", uai: "와이", ui: "우이", uan: "완", un: "운", uang: "왕", v: "위", ve: "위에", van: "위엔", vn: "윈" };
+const HAN_WHOLE = { er: "얼", r: "얼", yi: "이", ya: "야", ye: "예", yao: "야오", you: "여우", yan: "옌", yin: "인", yang: "양", ying: "잉", yong: "용", yo: "요", yu: "위", yue: "위에", yuan: "위엔", yun: "윈", wu: "우", wa: "와", wo: "워", wai: "와이", wei: "웨이", wan: "완", wen: "원", wang: "왕", weng: "웡",
+  zhi: "즈", chi: "츠", shi: "스", ri: "르", zi: "쯔", ci: "츠", si: "쓰", a: "아", o: "오", e: "어", ai: "아이", ei: "에이", ao: "아오", ou: "어우", an: "안", en: "언", ang: "앙", eng: "엉" };
+function hangulOf(syllable) {
+  const flat = syllable.normalize("NFD"), light = !/[\u0300\u0301\u0304\u030c]/.test(flat);
+  const p = flat.replace(/u\u0308/g, "v").replace(/u([\u0300\u0301\u0304\u030c])\u0308/g, "v").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ü/g, "v");
+  if (HAN_WHOLE[p]) return HAN_WHOLE[p];
+  const m = p.match(/^(zh|ch|sh|[bpmfdtnlgkhjqxrzcs])(.+)$/); if (!m) return "";
+  let end = m[2]; if (/^[jqx]$/.test(m[1])) end = end.replace(/^u/, "v");
+  const f = HAN_FINAL[end]; if (!f) return "";
+  let first = HAN_FIRST[m[1]]; if (!light && /^(b|d|g|j|z|zh)$/.test(m[1])) first++;   // 성조가 있는 b, d, g, j, z, zh 는 된소리로 적습니다.
+  return String.fromCharCode(0xac00 + first * 588 + (f.charCodeAt(0) - 0xac00) % 588) + f.slice(1);
+}
+/* 베트남어 한 음절을 북부 발음에 가깝게 한글로 옮깁니다. 예: người → 응어이, cảm → 깜 */
+const VI_FIRST = { b: 7, c: 1, k: 1, q: 1, ch: 13, d: 12, "đ": 3, g: 0, gh: 0, gi: 12, h: 18, kh: 15, l: 5, m: 6, n: 2, nh: 2, p: 8, ph: 17, r: 12, s: 10, t: 4, th: 16, tr: 13, v: 7, x: 10 };
+const VI_VOWEL = { a: "아", "ă": "아", "â": "어", e: "애", "ê": "에", i: "이", y: "이", o: "오", "ô": "오", "ơ": "어", u: "우", "ư": "으", ai: "아이", ay: "아이", "ây": "어이", ao: "아오", au: "아우", "âu": "어우", eo: "애오", "êu": "에우", ia: "이어", "iê": "이에", "yê": "이에", "iêu": "이에우", "yêu": "이에우", iu: "이우",
+  oa: "오아", "oă": "오아", oe: "왜", oai: "오아이", oay: "오아이", oi: "오이", "ôi": "오이", "ơi": "어이", oo: "오", ua: "우어", "uâ": "우어", "uê": "우에", ui: "우이", "uô": "우오", "uôi": "우오이", "uơ": "우어", uy: "위", "uyê": "우이에", uya: "우이어", uyu: "위우", "ưa": "으어", "ưi": "으이", "ươ": "으어", "ươi": "으어이", "ưu": "으우", "ươu": "으어우" };
+const VI_QU = { a: "와", "ă": "와", "â": "워", e: "왜", "ê": "웨", i: "위", y: "위", "ơ": "워", ai: "와이", ay: "와이", "ây": "워이", ao: "와오", eo: "왜오", "ô": "우오", "yê": "위에" };
+const VI_LAST = { c: 1, ch: 1, n: 4, nh: 4, m: 16, p: 17, t: 19, ng: 21 };
+const viFlat = t => t.normalize("NFD").replace(/[\u0300\u0301\u0303\u0309\u0323]/g, "").normalize("NFC");      // 성조만 뺌
+const viPlain = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/đ/g, "d");         // 모든 기호를 뺌
+function hangulOfVi(word) {
+  const m = viFlat(word.toLowerCase()).match(/^(ngh|ng|nh|gh|gi(?=[aăâeêoôơuưy])|kh|ph|th|tr|ch|qu|[bcdđghklmnpqrstvx])?([aăâeêioôơuưy]+)(ch|nh|ng|[cmnpt])?$/);
+  if (!m) return word.toLowerCase() === "taxi" ? "딱 씨" : "";
+  let [, a = "", v, z = ""] = m;
+  if (a === "g" && /^iê?$/.test(v)) a = "gi";   // gì 지, giết 지엣
+  let h = a === "qu" ? VI_QU[v] : VI_VOWEL[v]; if (!h) return "";
+  if (v === "o" && !z) h = "어";
+  if (v === "a" && z === "nh") h = "아잉"; else if (v === "a" && z === "ch") h = "아익";
+  else if (z) h = h.slice(0, -1) + String.fromCharCode(h.charCodeAt(h.length - 1) + VI_LAST[z]);
+  if (!a) return h;
+  if (a === "ng" || a === "ngh") return "응" + (h[0] === "위" ? "우이" + h.slice(1) : h.length > 1 ? h.replace(/^으/, "") : h);
+  const n = h.charCodeAt(0) - 0xac00, last = n % 28; let mid = Math.floor(n % 588 / 28), first = a === "qu" ? 1 : VI_FIRST[a];
+  if (a === "nh") mid = { 0: 2, 1: 3, 4: 6, 8: 12, 13: 17, 18: 17 }[mid] ?? mid;   // 냐, 녀, 뇨, 뉴
+  if (a === "s" && mid === 20) first = 9;
+  return String.fromCharCode(0xac00 + first * 588 + mid * 28 + last) + h.slice(1);
+}
+
+/* 크롬에 들어 있는 번역기. 없으면 null 을 돌려줍니다. */
+async function translateKo(lang, text, tell) {
+  if (!("Translator" in window)) return null;
+  try {
+    if (!translators[lang]) {
+      const pair = { sourceLanguage: lang, targetLanguage: "ko" }, state = await Translator.availability(pair);
+      if (state === "unavailable") return null;
+      if (state !== "available") tell("번역기를 준비하고 있습니다. 처음 한 번만 시간이 걸립니다.");
+      translators[lang] = Translator.create(pair); translators[lang].catch(() => { translators[lang] = null; });
+    }
+    return (await (await translators[lang]).translate(text)).trim() || null;
+  } catch (e) { return null; }
+}
+const FILL_OK = "발음과 뜻을 채웠습니다. 고쳐 적으셔도 됩니다.";
+const bare = t => t.normalize("NFC").toLowerCase().replace(/[.,!?，。！？、~…]/g, "").replace(/\s+/g, " ").trim();
+
+/* 적은 말에서 { sub: 발음, back: 뜻, say: 안내, parts: 낱말별 뜻 } 을 찾습니다. */
+function lookZh(text) {
+  const key = bare(text).replace(/ /g, ""), syl = pinyinPro.pinyin(text, { type: "array", nonZh: "removed" });
+  const back = HANJA.word[key] || (key.length === 1 ? HANJA.char[key] : "");
+  return { sub: `${syl.join(" ")} (${syl.map(hangulOf).filter(Boolean).join(" ")})`, back,
+    say: HANJA.word[key] ? FILL_OK : "발음과 뜻을 채웠습니다. 뜻은 한국 한자 풀이라 중국어에서 쓰는 뜻과 다를 수 있습니다.",
+    parts: [...new Set(key)].filter(c => HANJA.word[c] || HANJA.char[c]).slice(0, 12).map(c => `${c} ${HANJA.word[c] || HANJA.char[c].split(", ")[0]}`) };
+}
+function lookVi(text) {
+  const key = bare(text), words = key.split(" "), parts = [];
+  for (let i = 0; i < words.length;) {   // 긴 말부터 맞춰 봅니다.
+    let n = Math.min(4, words.length - i); while (n > 1 && !VIET[words.slice(i, i + n).join(" ")]) n--;
+    const w = words.slice(i, i + n).join(" "); if (VIET[w] && !parts.includes(`${w} ${VIET[w]}`)) parts.push(`${w} ${VIET[w]}`); i += n;
+  }
+  const near = VIET[key] || viPlain(key) !== key ? [] : Object.keys(VIET).filter(k => viPlain(k) === key).slice(0, 5);
+  return { sub: words.map(hangulOfVi).filter(Boolean).join(" "), back: VIET[key] || "", say: FILL_OK, parts, near };
+}
+async function autoFill() {
+  const run = ++fillRun, lang = fillLang(), text = $("#aFront").value.trim(), help = $("#aHelp"), tell = t => { if (run === fillRun) help.textContent = t; };
+  if (!lang) return;
+  if (!(lang === "zh" ? /\p{Script=Han}/u : /\p{Script=Latin}/u).test(text)) { fill("aSub", ""); fill("aBack", ""); return tell(FILL_HELP[lang]); }
+  const same = room.decks.flatMap(d => d.cards).find(c => bare(c[0]) === bare(text));
+  try { await loadFillLibs(lang); } catch (e) { return tell("발음과 뜻을 불러오지 못했습니다. 인터넷 연결을 확인하거나 직접 적어 주세요."); }
+  if (run !== fillRun) return;
+  const got = same ? { sub: same[1], back: same[2], say: FILL_OK } : lang === "zh" ? lookZh(text) : lookVi(text);
+  if (got.near && got.near.length) {   // 성조 없이 적은 베트남어
+    fill("aSub", ""); fill("aBack", ""); help.innerHTML = `찾는 말을 눌러 주세요. <span class="mt-2 flex flex-wrap gap-2">${got.near.map(k => `<button type="button" data-near="${esc(k)}" class="min-h-11 rounded-md bg-mist px-4 text-left font-bold text-ink hover:bg-line">${esc(k)} <span class="font-medium text-sub">${esc(VIET[k])}</span></button>`).join("")}</span>`;
+    return;
+  }
+  fill("aSub", got.sub.slice(0, 80)); fill("aBack", got.back);
+  if (got.back) return tell(got.say);
+  tell("뜻을 찾고 있습니다.");
+  const ko = await translateKo(lang, text, tell);
+  if (run !== fillRun) return;
+  if (ko) { fill("aBack", ko.slice(0, 500)); return tell("발음과 뜻을 채웠습니다. 뜻은 자동 번역이니 한 번 확인해 주세요."); }
+  fill("aBack", got.parts.join("\n").slice(0, 500));
+  tell(got.parts.length ? `사전에 없는 말이라 ${lang === "zh" ? "글자" : "낱말"}별 뜻을 넣었습니다. 알맞게 고쳐 주세요.` : "뜻을 찾지 못했습니다. 직접 적어 주세요.");
+}
+$("#aHelp").addEventListener("click", e => { const b = e.target.closest("[data-near]"); if (b) { $("#aFront").value = b.dataset.near; $("#aFront").focus(); autoFill(); } });
+$("#aFront").addEventListener("focus", () => { if (fillLang()) loadFillLibs(fillLang()).catch(() => {}); });
+$("#aFront").addEventListener("input", () => { if (!fillLang()) return; fillRun++; clearTimeout(fillTimer); fillTimer = setTimeout(autoFill, 350); });
 $("#addForm").addEventListener("submit", e => {
   e.preventDefault();
   const c = [$("#aFront").value.trim(), $("#aSub").value.trim(), $("#aBack").value.trim()];
   if (!c[0] || !c[2]) return;
   (store.cards[room.id] = store.cards[room.id] || []).push(c);
   const ok = save(); deck = decksOf(room).length - 1; at = cards().length - 1; quiz = null;
-  e.target.reset(); renderRoom(); note(`'${c[0]}' 카드를 추가했습니다. ${ok ? SAVED : "저장 공간을 쓸 수 없어 화면을 닫으면 사라집니다."}`);
+  e.target.reset(); resetFill(); renderRoom(); note(`'${c[0]}' 카드를 추가했습니다. ${ok ? SAVED : "저장 공간을 쓸 수 없어 화면을 닫으면 사라집니다."}`);
 });
 $("#memo").addEventListener("input", e => { store.memo[room.id] = e.target.value; $("#memoNote").textContent = save() ? "저장했습니다. " + SAVED : "저장하지 못했습니다. 화면을 닫으면 사라집니다."; });
 
